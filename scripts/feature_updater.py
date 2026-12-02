@@ -1073,10 +1073,15 @@ def extract_maker(text: str) -> str:
             return norm
     return ""
 
+MAX_ITEMS_PER_HUB = 15
+
 def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
-    """指定したハブに楽天APIから最新商品を1件確実に取得・採点・追加（条件未達・型番重複時は追加しない）"""
+    """指定したハブに楽天APIから最新商品を1件確実に取得・採点・追加（上限15件・条件未達・型番重複時は追加しない）"""
     meta_info = find_meta_info(slug)
     hub_data = get_or_create_hub_data(slug, meta_info)
+    if len(hub_data.get("items", [])) >= MAX_ITEMS_PER_HUB:
+        print(f"[INFO] [{slug}] 商品数が上限（{MAX_ITEMS_PER_HUB}件）に達しているため追加をスキップします（第2弾特集の検討対象）")
+        return False
     keywords = hub_data.get("keywords", ["小型家電"])
     keyword = random.choice(keywords)
     print(f"[{slug}] 検索キーワード: [{keyword}] (ジャンル: {hub_data.get('category')})")
