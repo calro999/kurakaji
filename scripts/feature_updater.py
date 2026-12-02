@@ -199,7 +199,7 @@ def clean_product_title(raw_name: str, max_len: int = 36) -> str:
     clean_n = re.sub(r'★[^★]*★', ' ', clean_n)
     clean_n = re.sub(r'◆[^◆]*◆', ' ', clean_n)
     clean_n = re.sub(r'\\[^/]*／', ' ', clean_n)
-    clean_n = re.sub(r'(?:BF限定|ブラックフライデー|スーパーSALE|お買い物マラソン|ポイント\d+倍|P\d+倍|期間限定|\d+日\d+:\d+迄|クーポン[^\s]*|送料無料|即納|あす楽|楽天\d+位|連続受賞|レビュー特典|公式|正規品|最新型|2025|2026)', ' ', clean_n)
+    clean_n = re.sub(r'(?:\d+[%％]OFF|BF限定|ブラックフライデー|スーパーSALE|お買い物マラソン|ポイント\d+倍|P\d+倍|期間限定|\d+日\d+:\d+迄|クーポン[^\s]*|送料無料|即納|あす楽|楽天\d+位|連続受賞|レビュー特典|公式|正規品|最新型|2025|2026)', ' ', clean_n)
     clean_n = re.sub(r'[!！?？★◆●▲▼◎※＼／/|｜]', ' ', clean_n)
     clean_n = ' '.join(clean_n.split())
     if len(clean_n) > max_len:
@@ -258,7 +258,7 @@ def generate_product_editorial(
     if weight_m:
         w_val = float(weight_m.group(1))
         w_unit = weight_m.group(2).lower()
-        if (w_unit == "kg" and 0.2 <= w_val <= 30.0) or (w_unit == "g" and 150.0 <= w_val <= 5000.0):
+        if w_unit == "kg" and 1.0 <= w_val <= 30.0:
             specs.append(f"重量: 約{weight_m.group(1)}{weight_m.group(2)}")
 
     feature_map = [
@@ -329,9 +329,12 @@ def generate_product_editorial(
 
     rev_part = f"楽天レビュー★{rev_avg:.2f}（{rev_cnt:,}件）" if rev_cnt > 0 else "楽天市場で流通中"
     spec_part = f"仕様面では{'・'.join(found_features[:2])}に対応しており、" if found_features else ""
+    is_non_appliance = any(k in raw_name_s for k in ["着る毛布", "ルームウェア", "パジャマ", "ブランケット", "毛布"]) and "電気" not in raw_name_s
+    unit_word = "1着" if is_non_appliance else "1台"
+    model_word = "アイテム" if is_non_appliance else f"{category}モデル"
     review_text = (
-        f"参考価格{price:,}円前後で販売されている{category}モデルで、{rev_part}の実売データがあります。"
-        f"{spec_part}用途や設置環境に合わせて検討しやすい1台です。"
+        f"参考価格{price:,}円前後で販売されている{model_word}で、{rev_part}の実売データがあります。"
+        f"{spec_part}用途や生活スタイルに合わせて検討しやすい{unit_word}です。"
         f"なお、{cons_list[0]}。"
     )
 
@@ -408,7 +411,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     meta_def = find_meta_info(slug)
     lead_text = meta_def.get("lead_text", "")
     buying_guides = meta_def.get("buying_guide", [])
-    faq_list = meta_def.get("faq_list", [])
+    faq_list = data.get("faq_list") or meta_def.get("faq_list", [])
 
     og_img = items[0]["images"][0] if items and items[0].get("images") else "https://kurakaji.vercel.app/favicon.svg"
     room_map = {
@@ -476,6 +479,12 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
             "body": "本体サイズ（幅・奥行・高さ）とコンセント位置、延長コードを使う場合の定格容量（1500W以内）を事前に確認しておくと、届いたその日から安全・快適に活用できます。"
         })
         data["guide_sections"] = gs_list
+
+    if not buying_guides and gs_list:
+        buying_guides = [
+            {"title": gs.get("heading") or gs.get("title", ""), "desc": gs.get("body") or gs.get("desc", "")}
+            for gs in gs_list[:3]
+        ]
 
     # Buying Guide HTML
     guide_cards_html = ""
