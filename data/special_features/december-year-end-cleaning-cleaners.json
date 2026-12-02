@@ -8,7 +8,7 @@
     "超音波洗浄機 メガネ 小型"
   ],
   "created_at": "2026-12-01 09:44",
-  "updated_at": "2026-12-02 15:54",
+  "updated_at": "2026-12-02 15:55",
   "items": [
     {
       "itemCode": "mpowjapan:10000542",
@@ -132,6 +132,32 @@
         "重量: 約1.8kg",
         "搭載機能: スチーム機能"
       ]
+    },
+    {
+      "itemCode": "smallword:10000744",
+      "itemName": "10％OFF★クーポン配布中！バスポリッシャー 電動お掃除ブラシ お風呂掃除機 天井まで届く最長120cm 9種のブラシ 軽量 角度速度調整 高速回転 長時間 電動掃除 回転ブラシ 風呂 浴室 トイレ 床 窓 壁 玄関 車 プレゼント ソーシャルギフト対応",
+      "itemPrice": 3880,
+      "itemCaption": "メーカー希望小売価格はメーカーカタログに基づいて掲載しています",
+      "shopName": "小世界",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tqhxn.j9rugbdf.g00tqhxn.j9ruha99/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsmallword%2Fddqjs%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsmallword%2Fi%2F10000744%2F&rafcid=wsc_i_is_4b79f26f-f12a-4720-88b2-c3705cd31fa3",
+      "reviewCount": 3,
+      "reviewAverage": 4.67,
+      "images": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/smallword/cabinet/12128492/imgrc0113614547.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/smallword/cabinet/12128492/imgrc0115196238.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/smallword/cabinet/12128492/imgrc0115196239.jpg"
+      ],
+      "clean_name": "電動お掃除ブラシ お風呂掃除機 天井まで届く最長120cm",
+      "rate": 61.28,
+      "catchphrase": "参考価格3,880円で導入できる大掃除・清掃家電モデル",
+      "editorial_review": "参考価格3,880円前後で販売されている大掃除・清掃家電モデルで、楽天レビュー★4.67（3件）の実売データがあります。用途や生活スタイルに合わせて検討しやすい1台です。なお、購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です。",
+      "pros": [
+        "楽天レビュー★4.67（3件）の実売実績あり"
+      ],
+      "cons": [
+        "購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です"
+      ],
+      "specs": []
     }
   ],
   "posted_codes": [
@@ -139,7 +165,8 @@
     "mpowjapan:10000910",
     "jotimei:10000125",
     "kadenrand:10024421",
-    "eleking:10006048"
+    "eleking:10006048",
+    "smallword:10000744"
   ],
   "faq_list": [
     {
