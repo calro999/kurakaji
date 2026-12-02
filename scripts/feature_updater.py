@@ -17,7 +17,7 @@ from datetime import datetime
 from typing import Dict, Any, List, Optional
 
 # 設定インポート
-from genres_config import SEASONAL_HUB_TEMPLATES, ACTIVE_FEATURE_SLUGS
+from genres_config import SEASONAL_HUB_TEMPLATES, ACTIVE_FEATURE_SLUGS, SPINOFF_THEMES
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "special_features")
 ARTICLES_DIR = os.path.join(os.path.dirname(__file__), "..", "articles")
@@ -468,9 +468,11 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         if rk in slug:
             selected_rel = rv
             break
+    spinoff_links = data.get("spinoff_links", [])
+    combined_rel = list(spinoff_links) + [x for x in selected_rel if x[0] not in {s[0] for s in spinoff_links}]
     related_guides_html = "".join([
         f'<a href="{u}" style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; display: block; transition: all 0.2s ease;"><span style="color: #0284c7; font-size: 0.75rem; font-weight: 800; display: block; margin-bottom: 6px;">{tag}</span><span style="font-weight: 700; font-size: 0.92rem; color: #0f172a; line-height: 1.5; display: block;">{t}</span></a>'
-        for u, tag, t in selected_rel
+        for u, tag, t in combined_rel[:4]
     ])
     room_url = "https://room.rakuten.co.jp/jack555/1800012931202227"
     for rk, rv in room_map.items():
@@ -1184,42 +1186,232 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
 
     return True
 
-def run_update_cycle():
-    """更新サイクル実行: 全アクティブ特集ハブに対して確実に1商品ずつ新規追加"""
-    print(f"=== 特集自動更新サイクル開始: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} ===")
-    
-    # 1. 毎月1日/月初の新規ハブ増設チェック
-    check_and_create_monthly_hubs()
-
-    # 2. 全アクティブ特集＋今月ハブの全リストを取得
-    posted_cache = get_posted_cache()
-    now_month = datetime.now().month
-    current_month_slugs = [t["slug"] for t in SEASONAL_HUB_TEMPLATES.get(now_month, [])]
-    target_pool = sorted(list(set(ACTIVE_FEATURE_SLUGS + current_month_slugs)))
-    
-    print(f"全対象特集 ({len(target_pool)}記事): {target_pool}")
-
-    updated_count = 0
-    for slug in target_pool:
+def get_series_state() -> Dict[str, Any]:
+    path = os.path.join(DATA_DIR, "series_state.json")
+    if os.path.exists(path):
         try:
-            success = update_single_hub(slug, posted_cache)
-            if success:
-                updated_count += 1
-            # 楽天API負荷軽減のための小休止
-            time.sleep(1)
-        except Exception as e:
-            print(f"[ERROR] {slug} 更新中にエラー発生: {e}")
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
 
-    # 3. キャッシュ保存
+def save_series_state(state: Dict[str, Any]):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    path = os.path.join(DATA_DIR, "series_state.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+def register_spinoff_in_site(slug: str, title: str):
+    """第2弾以降を vite.config.js, public/sitemap.xml, index.html に自動登録"""
+    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # 1. vite.config.js
+    vite_path = os.path.join(root_dir, "vite.config.js")
+    if os.path.exists(vite_path):
+        with open(vite_path, "r", encoding="utf-8") as f:
+            vtxt = f.read()
+        entry_key = "articles_" + slug.replace("-", "_")
+        if entry_key not in vtxt:
+            marker = "        // articles"
+            new_line = f"        {entry_key}: resolve(__dirname, 'articles/{slug}.html'),\n"
+            if "rollupOptions" in vtxt and "input: {" in vtxt:
+                vtxt = vtxt.replace("input: {", "input: {\n" + new_line.rstrip("\n"), 1)
+                with open(vite_path, "w", encoding="utf-8") as f:
+                    f.write(vtxt)
+
+    # 2. public/sitemap.xml
+    sm_path = os.path.join(root_dir, "public", "sitemap.xml")
+    if os.path.exists(sm_path):
+        with open(sm_path, "r", encoding="utf-8") as f:
+            sm = f.read()
+        loc_url = f"https://kurakaji.vercel.app/articles/{slug}.html"
+        if loc_url not in sm:
+            today_str = datetime.now().strftime("%Y-%m-%d")
+            entry = f"""  <url>
+    <loc>{loc_url}</loc>
+    <lastmod>{today_str}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>"""
+            sm = sm.replace("</urlset>", entry)
+            with open(sm_path, "w", encoding="utf-8") as f:
+                f.write(sm)
+
+    # 3. index.html
+    idx_path = os.path.join(root_dir, "index.html")
+    if os.path.exists(idx_path):
+        with open(idx_path, "r", encoding="utf-8") as f:
+            itxt = f.read()
+        href_str = f"/articles/{slug}.html"
+        if href_str not in itxt:
+            link_tag = f'          <a href="{href_str}" style="display: block; padding: 12px 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; color: #0f172a; font-weight: 700; font-size: 0.9rem;">✨ {title}</a>\n'
+            itxt = itxt.replace("        </div>\n      </div>\n      <div style=\"text-align: center;", link_tag + "        </div>\n      </div>\n      <div style=\"text-align: center;", 1)
+            with open(idx_path, "w", encoding="utf-8") as f:
+                f.write(itxt)
+
+def create_spinoff_hub(root_slug: str, parent_slug: str, posted_cache: List[str], series_state: Dict[str, Any]) -> Dict[str, Any]:
+    """上限到達または候補枯渇時に用途別第2弾（以降）を自動作成する"""
+    themes = SPINOFF_THEMES.get(root_slug, [])
+    used = set(series_state.get(root_slug, {}).get("created", []))
+    next_theme = None
+    for th in themes:
+        if th["slug"] not in used:
+            next_theme = th
+            break
+
+    if not next_theme:
+        return {"status": "exhausted", "root_slug": root_slug}
+
+    sp_slug = next_theme["slug"]
+    parent_meta = find_meta_info(parent_slug)
+    parent_data = get_or_create_hub_data(parent_slug, parent_meta)
+
+    # シリーズ全体の既存型番・商品コードを収集
+    all_series_slugs = [root_slug] + list(used)
+    existing_codes = set(posted_cache)
+    existing_models = set()
+    existing_maker_digits = set()
+    for s in all_series_slugs:
+        s_path = os.path.join(DATA_DIR, f"{s}.json")
+        if os.path.exists(s_path):
+            with open(s_path, "r", encoding="utf-8") as f:
+                s_data = json.load(f)
+            for it in s_data.get("items", []):
+                if it.get("itemCode"):
+                    existing_codes.add(it["itemCode"])
+                mno = extract_model_no(it.get("itemName", ""))
+                if mno:
+                    existing_models.add(mno)
+                mk = extract_maker(it.get("itemName", ""))
+                dg = extract_model_digits(mno)
+                if mk and dg:
+                    existing_maker_digits.add((mk, dg))
+
+    # 楽天APIから条件を満たす初期商品を収集（最低3件必要）
+    collected = []
+    for kw in next_theme.get("keywords", []):
+        rakuten_items = fetch_rakuten_items(kw, hits=25)
+        time.sleep(1.0)
+        for it in rakuten_items:
+            code = it.get("itemCode")
+            if not code or code in existing_codes:
+                continue
+            if not is_valid_item_for_slug(it, root_slug):
+                continue
+            mno = extract_model_no(it.get("itemName", ""))
+            if mno and mno in existing_models:
+                continue
+            mk = extract_maker(it.get("itemName", ""))
+            dg = extract_model_digits(mno)
+            if mk and dg and (mk, dg) in existing_maker_digits:
+                continue
+            ed = generate_product_editorial(
+                raw_name=it.get("itemName", ""),
+                caption=it.get("itemCaption", ""),
+                price=it.get("itemPrice", 0),
+                category=parent_data.get("category", "小型家電"),
+                rank_num=len(collected) + 1,
+                review_count=it.get("reviewCount", 0),
+                review_average=it.get("reviewAverage", "0.0"),
+                item_code=code
+            )
+            it.update(ed)
+            collected.append(it)
+            existing_codes.add(code)
+            if mno:
+                existing_models.add(mno)
+            if mk and dg:
+                existing_maker_digits.add((mk, dg))
+            break
+
+    if len(collected) < 3:
+        print(f"[SKIP] [{sp_slug}] 条件を満たす初期商品が3件未満（{len(collected)}件）のため第2弾作成をスキップします")
+        return {"status": "insufficient", "root_slug": root_slug, "spinoff_slug": sp_slug, "found": len(collected)}
+
+    # 第2弾データ作成 & 親記事との相互リンク
+    sp_data = {
+        "slug": sp_slug,
+        "title": next_theme["title"],
+        "category": parent_data.get("category", "小型家電"),
+        "keywords": next_theme["keywords"],
+        "lead_text": next_theme["lead_text"],
+        "guide_sections": parent_meta.get("guide_sections", []),
+        "faq_list": parent_data.get("faq_list") or parent_meta.get("faq_list", []),
+        "items": collected,
+        "posted_codes": [i["itemCode"] for i in collected],
+        "published_at": datetime.now().strftime("%Y-%m-%dT09:00:00+09:00"),
+        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "spinoff_links": [(f"/articles/{parent_slug}.html", "📌 親特集（総合ガイド）", parent_data.get("title", parent_slug))],
+    }
+    save_hub_data(sp_slug, sp_data)
+    render_hub_html(sp_slug, sp_data)
+
+    # 親記事側にも第2弾へのリンクを追加して再レンダリング
+    p_links = list(parent_data.get("spinoff_links", []))
+    p_links.insert(0, (f"/articles/{sp_slug}.html", "✨ 用途別第2弾", next_theme["title"]))
+    parent_data["spinoff_links"] = p_links[:2]
+    save_hub_data(parent_slug, parent_data)
+    render_hub_html(parent_slug, parent_data)
+
+    # サイト登録
+    register_spinoff_in_site(sp_slug, next_theme["title"])
+
+    # シリーズ状態更新
+    st = series_state.setdefault(root_slug, {"active": root_slug, "created": []})
+    st["created"].append(sp_slug)
+    st["active"] = sp_slug
+    save_series_state(series_state)
+
+    return {
+        "status": "created",
+        "root_slug": root_slug,
+        "slug": sp_slug,
+        "title": next_theme["title"],
+        "url": f"https://kurakaji.vercel.app/articles/{sp_slug}.html",
+        "items": [(i.get("clean_name"), i.get("reviewAverage"), i.get("reviewCount")) for i in collected],
+    }
+
+def run_update_cycle():
+    """更新サイクル実行: 各シリーズのアクティブ特集を更新し、上限到達・枯渇時は第2弾を自動作成"""
+    print(f"=== 特集自動更新サイクル開始: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} ===")
+    check_and_create_monthly_hubs()
+    posted_cache = get_posted_cache()
+    series_state = get_series_state()
+
+    now = datetime.now()
+    current_month_slugs = [t["slug"] for t in SEASONAL_HUB_TEMPLATES.get(now.month, [])]
+    target_pool = sorted(list(set(ACTIVE_FEATURE_SLUGS + current_month_slugs)))
+
+    created_spinoffs = []
+    capped_or_exhausted = []
+
+    for root_slug in target_pool:
+        active_slug = series_state.get(root_slug, {}).get("active", root_slug)
+        ok = update_single_hub(active_slug, posted_cache)
+        if ok:
+            hub_data = get_or_create_hub_data(active_slug, find_meta_info(root_slug))
+            render_hub_html(active_slug, hub_data)
+        else:
+            # 上限到達または候補枯渇 → 第2弾（以降）を自動作成（1ジャンル1本まで）
+            res = create_spinoff_hub(root_slug, active_slug, posted_cache, series_state)
+            if res["status"] == "created":
+                created_spinoffs.append(res)
+            else:
+                capped_or_exhausted.append(res)
+        time.sleep(1.5)
+
     save_posted_cache(posted_cache)
-
-    # 4. 全特集HTMLの再レンダリング（新商品・ランキング順・デザイン適用）
-    re_render_all_hubs()
-
-    print(f"=== 特集自動更新サイクル完了: 全{len(target_pool)}記事中 {updated_count}記事に新商品を追加・全ページ再構築しました ===")
+    print("=== 自動更新サイクルサマリー ===")
+    if created_spinoffs:
+        for sp in created_spinoffs:
+            print(f"[NEW SPINOFF] {sp['title']} | {sp['url']}")
+            for nm, avg, cnt in sp["items"]:
+                print(f"   - {nm} (★{avg} / {cnt}件)")
+    if capped_or_exhausted:
+        for ce in capped_or_exhausted:
+            print(f"[NOTICE] {ce['root_slug']}: status={ce['status']}")
+    print("=== 特集自動更新サイクル完了 ===")
 
 if __name__ == "__main__":
-    if "--re-render-all" in sys.argv:
-        re_render_all_hubs()
-    else:
-        run_update_cycle()
+    run_update_cycle()

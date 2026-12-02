@@ -1027,3 +1027,162 @@ ACTIVE_FEATURE_SLUGS = [
     'november-electric-blanket-carpet',
     'november-clothes-dryer-dehumidifier'
 ]
+
+
+# 用途別スピンオフ切り口リスト（上限15件到達・候補枯渇時に第2弾・第3弾を自動生成）
+SPINOFF_THEMES = {
+    "december-year-end-cleaning-cleaners": [
+        {
+            "slug": "december-cleaning-kitchen-grease-steam",
+            "title": "【12月最新】コンロ・換気扇の油汚れ集中！高温スチームクリーナー特集",
+            "keywords": ["スチームクリーナー 高温 油汚れ", "スチームクリーナー ケルヒャー", "ハンディスチームクリーナー"],
+            "lead_text": "キッチン周りの頑固な油汚れや換気扇のベタつきを洗剤なしで浮かせて落とす高温スチームクリーナーの厳選特集です。",
+        },
+        {
+            "slug": "december-cleaning-bathroom-mold-brush",
+            "title": "【12月最新】お風呂・タイルの黒ずみ撃退！電動バスポリッシャー特集",
+            "keywords": ["バスポリッシャー コードレス", "電動お掃除ブラシ 浴室", "充電式 電動ブラシ"],
+            "lead_text": "腰を曲げずに浴槽や床・目地の水垢をラクに落とせる電動バスポリッシャー・お掃除ブラシの厳選特集です。",
+        },
+    ],
+    "december-winter-party-cooking": [
+        {
+            "slug": "december-party-hotplate-table-grill",
+            "title": "【12月最新】煙を抑えて食卓で焼く！無煙ロースター＆ホットプレート特集",
+            "keywords": ["無煙ロースター", "ホットプレート 煙が出ない", "卓上 グリルプレート"],
+            "lead_text": "室内でも煙やニオイを抑えながら焼肉や鉄板料理を楽しめる無煙ロースター＆卓上グリルの厳選特集です。",
+        },
+        {
+            "slug": "december-party-nabe-multipot",
+            "title": "【12月最新】卓上でほったらかし！電気鍋＆マルチポット特集",
+            "keywords": ["電気鍋 一人暮らし", "グリル鍋 電気", "電気圧力鍋 小型"],
+            "lead_text": "鍋料理から煮込み・蒸し料理まで食卓でそのまま作って味わえる電気鍋＆マルチポットの厳選特集です。",
+        },
+    ],
+    "december-winter-humidifier-air-care": [
+        {
+            "slug": "december-humidifier-bedroom-steam-quiet",
+            "title": "【12月最新】寝室・乾燥対策に特化！静音＆衛生スチーム加湿器特集",
+            "keywords": ["スチーム式加湿器 静音", "加湿器 寝室 清潔", "象印 加湿器 スチーム"],
+            "lead_text": "就寝中の喉の乾燥を防ぎ、雑菌が繁殖しにくい衛生的なスチーム式・静音加湿器の厳選特集です。",
+        },
+        {
+            "slug": "december-air-care-pollen-virus-purifier",
+            "title": "【12月最新】ハウスダスト・花粉も一掃！省スペース空気清浄機特集",
+            "keywords": ["空気清浄機 小型 HEPA", "空気清浄機 一人暮らし", "シャープ 空気清浄機"],
+            "lead_text": "ワンルームや寝室に置きやすいコンパクト設計で、花粉・ハウスダスト対策に強い空気清浄機の厳選特集です。",
+        },
+    ],
+    "december-year-end-relax-gift-appliances": [
+        {
+            "slug": "december-relax-neck-shoulder-massager",
+            "title": "【12月最新】デスクワークの首肩コリ解消！温感ネックマッサージャー特集",
+            "keywords": ["ネックマッサージャー 温感", "首 マッサージ器 コードレス", "肩こり マッサージ機"],
+            "lead_text": "PC作業やスマホ疲れによる首・肩のこりを温感とEMS・もみ玉でほぐすネックマッサージャーの厳選特集です。",
+        },
+        {
+            "slug": "december-relax-sleep-wearable-blanket",
+            "title": "【12月最新】極上のぬくもりで快眠！着る毛布＆充電式湯たんぽ特集",
+            "keywords": ["着る毛布 あったか", "充電式 湯たんぽ", "ルームウェア 冬 暖かい"],
+            "lead_text": "暖房費を抑えながら全身を暖かく包み込み、冬の快眠をサポートする着る毛布＆充電式湯たんぽの厳選特集です。",
+        },
+    ],
+    "december-winter-futon-dryer-cleaner": [
+        {
+            "slug": "december-futon-mite-allergy-care",
+            "title": "【12月最新】ダニ・アレル物質を徹底除去！UV布団クリーナー特集",
+            "keywords": ["布団クリーナー UV", "レイコップ 布団クリーナー", "ふとん掃除機 ダニ"],
+            "lead_text": "高速たたきとUV除菌・強力吸引で寝具のダニやハウスダストを徹底除去する布団クリーナーの厳選特集です。",
+        },
+        {
+            "slug": "december-futon-shoe-multi-dryer",
+            "title": "【12月最新】布団も靴も衣類も1台で！多機能ふとん乾燥機特集",
+            "keywords": ["ふとん乾燥機 靴乾燥", "布団乾燥機 ツインノズル", "アイリスオーヤマ カラリエ"],
+            "lead_text": "寝具のあたためだけでなく、雨や雪の日の靴乾燥・部屋干し補助にも活躍する多機能ふとん乾燥機の厳選特集です。",
+        },
+    ],
+    "december-window-condensation-heater": [
+        {
+            "slug": "december-window-tall-sliding-heater",
+            "title": "【12月最新】掃き出し窓の冷気・結露対策！伸縮式ロング窓下ヒーター特集",
+            "keywords": ["ウインドーラジエーター 伸縮", "窓下ヒーター 120 190", "結露防止ヒーター 伸縮"],
+            "lead_text": "ベランダ側の大きな掃き出し窓に合わせて幅を調整でき、コールドドラフトと結露を防ぐ伸縮式窓下ヒーターの厳選特集です。",
+        },
+        {
+            "slug": "december-window-fixed-compact-heater",
+            "title": "【12月最新】腰高窓・寝室の小窓に最適！定尺コンパクト窓下ヒーター特集",
+            "keywords": ["窓下ヒーター 90cm", "窓下ヒーター 150cm", "マルチヒーター 結露"],
+            "lead_text": "寝室や書斎の腰高窓にぴったり収まり、省エネで結露とカビを予防する定尺コンパクト窓下ヒーターの厳選特集です。",
+        },
+    ],
+    "november-winter-heating-super-guide": [
+        {
+            "slug": "november-heating-bathroom-toilet-compact",
+            "title": "【11月最新】脱衣所・トイレのヒートショック対策！小型人感ヒーター特集",
+            "keywords": ["セラミックヒーター 人感センサー 小型", "脱衣所 ヒーター", "トイレ 暖房 小型"],
+            "lead_text": "脱衣所やトイレなど狭い空間を数秒で暖め、ヒートショック対策に役立つ人感センサー付き小型ヒーターの厳選特集です。",
+        },
+        {
+            "slug": "november-heating-desk-foot-warmer",
+            "title": "【11月最新】テレワークの足元冷え解消！パネルヒーター＆足温器特集",
+            "keywords": ["パネルヒーター デスク下", "足温器 フットウォーマー", "デスク ヒーター 省エネ"],
+            "lead_text": "消費電力を抑えながらデスク下の足元をじんわり暖めるパネルヒーター＆フットウォーマーの厳選特集です。",
+        },
+    ],
+    "november-humidifier-dryness-prevention": [
+        {
+            "slug": "november-humidifier-office-usb-desk",
+            "title": "【11月最新】デスク・枕元に置ける！USB充電式・卓上加湿器特集",
+            "keywords": ["卓上加湿器 超音波", "加湿器 小型 オフィス", "ペットボトル 加湿器"],
+            "lead_text": "オフィスデスクやベッドサイドで手軽に使えるコンパクト卓上加湿器の厳選特集です。",
+        },
+        {
+            "slug": "november-humidifier-hybrid-energy-saving",
+            "title": "【11月最新】電気代を抑えてしっかり加湿！ハイブリッド式加湿器特集",
+            "keywords": ["ハイブリッド加湿器 省エネ", "気化式加湿器", "加湿器 大容量 省エネ"],
+            "lead_text": "電気代を抑えつつ広い部屋もしっかり潤すハイブリッド式・気化式加湿器の厳選特集です。",
+        },
+    ],
+    "november-compact-kotatsu-warmth": [
+        {
+            "slug": "november-kotatsu-one-person-desk",
+            "title": "【11月最新】テレワークにも使える！一人用デスクこたつ・省スペース特集",
+            "keywords": ["一人用こたつ デスク", "パーソナルこたつ", "こたつ テーブル 一人暮らし"],
+            "lead_text": "ワンルームでも場所を取らず、在宅ワークのデスクとしても活躍する一人用こたつの厳選特集です。",
+        },
+        {
+            "slug": "november-kotatsu-foldable-round",
+            "title": "【11月最新】オフシーズンもスッキリ収納！折りたたみ・円形こたつ特集",
+            "keywords": ["こたつ 折りたたみ", "こたつ 円形 一人暮らし", "カジュアルこたつ"],
+            "lead_text": "使わない時は折りたたんで収納でき、インテリアにも馴染むおしゃれなコンパクトこたつの厳選特集です。",
+        },
+    ],
+    "november-electric-blanket-carpet": [
+        {
+            "slug": "november-blanket-usb-cordless-outdoor",
+            "title": "【11月最新】どこでも持ち歩ける！USB給電・コードレス電気ひざ掛け特集",
+            "keywords": ["電気ひざ掛け USB", "電気ブランケット コードレス", "USB 電気毛布"],
+            "lead_text": "モバイルバッテリーで使えてデスクやソファ、アウトドアでも活躍するUSB電気ひざ掛けの厳選特集です。",
+        },
+        {
+            "slug": "november-carpet-1tatami-washable",
+            "title": "【11月最新】一人暮らしに最適！1畳・1.5畳省エネホットカーペット特集",
+            "keywords": ["ホットカーペット 1畳", "ホットカーペット 1.5畳", "電気カーペット 省エネ"],
+            "lead_text": "ワンルームにぴったりの1畳〜1.5畳サイズで、電気代を抑えて足元を暖めるホットカーペットの厳選特集です。",
+        },
+    ],
+    "november-clothes-dryer-dehumidifier": [
+        {
+            "slug": "november-dehumidifier-closet-compact",
+            "title": "【11月最新】クローゼット・脱衣所の湿気対策！小型ペルチェ式除湿機特集",
+            "keywords": ["除湿機 小型 クローゼット", "コンパクト 除湿機 ペルチェ", "ミニ除湿機"],
+            "lead_text": "押入れやクローゼット、脱衣所など狭い場所の湿気・カビ対策に最適な小型除湿機の厳選特集です。",
+        },
+        {
+            "slug": "november-dehumidifier-winter-desiccant",
+            "title": "【11月最新】寒い冬でも除湿力が落ちない！デシカント式衣類乾燥除湿機特集",
+            "keywords": ["除湿機 デシカント式", "衣類乾燥除湿機 アイリスオーヤマ", "除湿機 部屋干し 冬"],
+            "lead_text": "室温が低い冬場でもパワフルに洗濯物を乾かせるデシカント式衣類乾燥除湿機の厳選特集です。",
+        },
+    ],
+}
