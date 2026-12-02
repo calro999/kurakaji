@@ -193,23 +193,28 @@ def is_old_template_review(review_text: str) -> bool:
     return any(p in review_text for p in OLD_TEMPLATE_PHRASES)
 
 def clean_product_title(raw_name: str, max_len: int = 36) -> str:
-    clean_n = raw_name or ""
-    clean_n = re.sub(r'【[^】]*】', ' ', clean_n)
-    clean_n = re.sub(r'\[[^\]]*\]', ' ', clean_n)
-    clean_n = re.sub(r'★[^★]*★', ' ', clean_n)
-    clean_n = re.sub(r'◆[^◆]*◆', ' ', clean_n)
-    clean_n = re.sub(r'\\[^/]*／', ' ', clean_n)
-    clean_n = re.sub(r'(?:\d+[%％]OFF|BF限定|ブラックフライデー|スーパーSALE|お買い物マラソン|ポイント\d+倍|P\d+倍|期間限定|\d+日\d+:\d+迄|クーポン[^\s]*|送料無料|即納|あす楽|楽天\d+位|連続受賞|レビュー特典|公式|正規品|最新型|2025|2026)', ' ', clean_n)
-    clean_n = re.sub(r'[!！?？★◆●▲▼◎※＼／/|｜]', ' ', clean_n)
-    clean_n = ' '.join(clean_n.split())
-    if len(clean_n) > max_len:
-        cut = clean_n[:max_len]
-        last_space = cut.rfind(' ')
-        if last_space > 12:
-            clean_n = cut[:last_space]
-        # スペース境界がない場合は単語の途中で切らずにそのまま返す
+    raw = raw_name or ""
+    # 型番抽出（例: EE-DE35, KI-RS40-W, FK-RD1, STP-102）
+    model_m = re.search(r"\b([A-Z]{1,4}-[A-Z0-9]{2,6}(?:-[A-Z0-9]{1,3})?)\b", raw)
+    model_no = model_m.group(1) if model_m else ""
+
+    clean_n = raw
+    clean_n = re.sub(r"【[^】]*】", " ", clean_n)
+    clean_n = re.sub(r"\[[^\]]*\]", " ", clean_n)
+    clean_n = re.sub(r"★[^★]*★", " ", clean_n)
+    clean_n = re.sub(r"◆[^◆]*◆", " ", clean_n)
+    clean_n = re.sub(r"\\[^/]*／", " ", clean_n)
+    clean_n = re.sub(r"(?:\+\d+円|\d+[%％]OFF|BF限定|ブラックフライデー|スーパーSALE|お買い物マラソン|ポイント\d+倍|P\d+倍|期間限定|\d+日\d+:\d+迄|クーポン[^\s]*|送料無料|即納|あす楽|楽天\d+位|連続受賞|レビュー特典|お試し用[^\s]*|お手入れ簡単|公式|正規品|最新型|2025|2026)", " ", clean_n)
+    clean_n = re.sub(r"[!！?？★◆●▲▼◎※＼／/|｜♪]", " ", clean_n)
     clean_n = re.sub(r"[「『]\s*[」』]", " ", clean_n)
     clean_n = " ".join(clean_n.split())
+    if len(clean_n) > max_len:
+        cut = clean_n[:max_len]
+        last_space = cut.rfind(" ")
+        if last_space > 12:
+            clean_n = cut[:last_space]
+    if model_no and model_no not in clean_n:
+        clean_n = f"{clean_n} {model_no}".strip()
     return clean_n
 
 def sanitize_text(text: str) -> str:
@@ -1021,6 +1026,32 @@ def re_render_all_hubs():
             data = json.load(f)
         render_hub_html(slug, data)
 
+def is_valid_item_for_slug(item: Dict[str, Any], slug: str) -> bool:
+    """T1/T2: 選定下限（★4.0以上・レビュー50件以上）とジャンル別スペック妥当性を強制"""
+    try:
+        avg = float(item.get("reviewAverage", 0) or 0)
+        cnt = int(item.get("reviewCount", 0) or 0)
+    except (ValueError, TypeError):
+        return False
+    if avg < 4.0 or cnt < 50:
+        return False
+
+    nm = item.get("itemName", "")
+    cap = item.get("itemCaption", "")
+    comb = f"{nm} {cap}"
+
+    if "cleaning" in slug:
+        if any(ng in nm for ng in ["リンサー", "カーペットクリーナー", "超音波", "高圧洗浄機"]):
+            return False
+    if "futon" in slug:
+        # 消費電力100W未満の超小型機器（靴乾燥機級24Wなど）を除外
+        wm = re.search(r"(?:消費電力|定格電力)?\s*[:：]?\s*(\d{2,4})\s*[WＷ]", comb)
+        if wm and int(wm.group(1)) < 100:
+            return False
+        if "靴乾燥" in nm and "布団" not in nm and "ふとん" not in nm:
+            return False
+    return True
+
 def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
     """指定したハブに楽天APIから最新商品を1件確実に取得・採点・追加"""
     meta_info = find_meta_info(slug)
@@ -1039,7 +1070,7 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
     candidate = None
     for it in rakuten_items:
         code = it.get("itemCode")
-        if code and code not in existing_codes and code not in posted_cache:
+        if code and code not in existing_codes and code not in posted_cache and is_valid_item_for_slug(it, slug):
             candidate = it
             break
 
