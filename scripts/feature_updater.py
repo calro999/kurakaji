@@ -1052,8 +1052,12 @@ def is_valid_item_for_slug(item: Dict[str, Any], slug: str) -> bool:
             return False
     return True
 
+def extract_model_no(text: str) -> str:
+    m = re.search(r"\b([A-Z]{1,4}-[A-Z0-9]{2,6}(?:-[A-Z0-9]{1,3})?)\b", text or "")
+    return m.group(1) if m else ""
+
 def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
-    """指定したハブに楽天APIから最新商品を1件確実に取得・採点・追加"""
+    """指定したハブに楽天APIから最新商品を1件確実に取得・採点・追加（条件未達・型番重複時は追加しない）"""
     meta_info = find_meta_info(slug)
     hub_data = get_or_create_hub_data(slug, meta_info)
     keywords = hub_data.get("keywords", ["小型家電"])
@@ -1067,24 +1071,38 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
         return False
 
     existing_codes = set(hub_data.get("posted_codes", []) + [i.get("itemCode") for i in hub_data.get("items", [])])
+    existing_models = {extract_model_no(i.get("itemName", "")) for i in hub_data.get("items", [])}
+    existing_models.discard("")
+
+    def is_eligible(it: Dict[str, Any], check_cache: bool) -> bool:
+        code = it.get("itemCode")
+        if not code or code in existing_codes:
+            return False
+        if check_cache and code in posted_cache:
+            return False
+        if not is_valid_item_for_slug(it, slug):
+            return False
+        mno = extract_model_no(it.get("itemName", ""))
+        if mno and mno in existing_models:
+            return False
+        return True
+
     candidate = None
     for it in rakuten_items:
-        code = it.get("itemCode")
-        if code and code not in existing_codes and code not in posted_cache and is_valid_item_for_slug(it, slug):
+        if is_eligible(it, check_cache=True):
             candidate = it
             break
 
     if not candidate:
-        # 重複回避が難しい場合は未掲載のものを最優先
+        # 重複回避が難しい場合は未掲載かつ条件適合のものを最優先
         for it in rakuten_items:
-            code = it.get("itemCode")
-            if code and code not in existing_codes:
+            if is_eligible(it, check_cache=False):
                 candidate = it
                 break
 
     if not candidate:
-        print(f"[INFO] [{slug}] 既存商品の上位レビューを更新")
-        candidate = rakuten_items[0]
+        print(f"[INFO] [{slug}] 条件（★4.0以上・50件以上・ジャンル適合・型番非重複）を満たす新規候補がないため追加をスキップします")
+        return False
 
     # エディトリアル生成
     editorial = generate_product_editorial(
