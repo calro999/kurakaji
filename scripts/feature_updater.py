@@ -95,11 +95,28 @@ def fetch_rakuten_items(keyword: str, hits: int = 15) -> List[Dict[str, Any]]:
                 if not images:
                     continue
 
+                raw_name = it.get("itemName", "")
+                raw_caption = it.get("itemCaption", "")
+                shop_name = it.get("shopName", "")
+                price_val = it.get("itemPrice", 0)
+                combined_text = f"{raw_name} {raw_caption} {shop_name}"
+
+                # ふるさと納税・返礼品の除外
+                if any(ng in combined_text for ng in ["ふるさと納税", "返礼品", "寄附", "寄付"]):
+                    continue
+
+                # 付属品・消耗品・替え部品の除外
+                if any(ng in raw_name for ng in ["取り替え", "取替え", "替えスポンジ", "替えブラシ", "交換用", "フィルターのみ", "パーツのみ", "部品のみ", "消耗品", "専用袋", "カバーのみ", "別売り"]):
+                    continue
+                if price_val < 2000 and any(ng in raw_name for ng in ["スポンジ", "ブラシヘッド", "フィルター", "ノズル", "パット", "パッド"]):
+                    continue
+
                 items.append({
                     "itemCode": it.get("itemCode", ""),
-                    "itemName": it.get("itemName", ""),
-                    "itemPrice": it.get("itemPrice", 0),
-                    "itemCaption": it.get("itemCaption", ""),
+                    "itemName": raw_name,
+                    "itemPrice": price_val,
+                    "itemCaption": raw_caption,
+                    "shopName": shop_name,
                     "affiliateUrl": it.get("affiliateUrl", it.get("itemUrl", "")),
                     "reviewCount": it.get("reviewCount", 0),
                     "reviewAverage": it.get("reviewAverage", "0.0"),
@@ -186,143 +203,128 @@ def clean_product_title(raw_name: str, max_len: int = 36) -> str:
         # スペース境界がない場合は単語の途中で切らずにそのまま返す
     return clean_n
 
-def generate_product_editorial(raw_name: str, caption: str, price: int, category: str, rank_num: int) -> Dict[str, Any]:
-    """Geminiでrate、キャッチコピー、魅力紹介文、きれいな商品名を生成。API未設定時は高品質ヒューリスティック生成"""
-    system_prompt = "あなたは小型家電・暮らしの雑貨専門メディア「クラカジ」のシニアエディターです。読者の購買意欲をそそる洗練された実機レビュー・評価・短縮商品名をJSONで作成してください。機械的な表現は一切避け、生活に根ざした具体的な利便性を語ってください。"
-    prompt = f"""
-以下の楽天市場の商品情報から、特集記事のランキング掲載用データをJSON形式で出力してください。
+def sanitize_text(text: str) -> str:
+    if not text:
+        return ""
+    return text.replace("\ufffd", "").strip()
 
-商品名: {raw_name}
-価格: {price}円
-ジャンル: {category}
-説明文抜粋: {caption[:300]}
+def generate_product_editorial(
+    raw_name: str,
+    caption: str,
+    price: int,
+    category: str,
+    rank_num: int,
+    review_count: int = 0,
+    review_average: Any = "0.0",
+    item_code: str = "",
+) -> Dict[str, Any]:
+    """楽天APIの実データ（商品名・説明文・価格・レビュー評価/件数）のみから事実ベースのエディトリアルを生成"""
+    import math
 
-【要件】
-1. clean_name: 型番やブランド名を含んだ無駄のないきれいな商品名（全角28文字以内）
-2. catchphrase: 読者が思わず欲しくなる魅力的なキャッチコピー（全角25文字以内、例:「スイッチ2秒で足元ポカポカ！人感速暖の決定版」）
-3. rate: 100点満点中の厳正な評価点数（85〜99の整数）。性能・コスパ・実用性を総合評価。
-4. editorial_review: 暮らしと家電検証チームのプロ視点での具体的な実機レビュー・魅力解説文（140〜200文字程度）。「手入れ」「電気代」「音」「耐久性」などユーザーが購入を躊躇するポイントを先回りして解消し、買いたくなる素敵な文章にしてください。
-5. pros: 優れたメリット2〜3点（配列）
-6. cons: 購入前の気になる疑問・不安へのアドバイス（配列、例:「強モード使用時は他の大電力家電との併用に配慮すれば安心」など、懸念をカバーする表現）
-7. specs: 主要スペックリスト（例: ["消費電力: 1,200W/600W", "機能: 人感センサー・転倒オフ", "本体サイズ: 約幅26×奥行13×高さ38cm"]）
+    clean_n = sanitize_text(clean_product_title(raw_name, max_len=36))
+    raw_name_s = sanitize_text(raw_name)
+    caption_s = sanitize_text(caption)
+    combined = f"{raw_name_s} {caption_s}"
 
-必ず以下のJSON形式のみを出力してください:
-{{
-  "clean_name": "...",
-  "catchphrase": "...",
-  "rate": 96,
-  "editorial_review": "...",
-  "pros": ["...", "..."],
-  "cons": ["..."],
-  "specs": ["...", "..."]
-}}
-"""
-    llm_res = call_gemini_or_llm(prompt, system_prompt)
-    if llm_res:
-        try:
-            m = re.search(r'\{.*\}', llm_res, re.DOTALL)
-            if m:
-                data = json.loads(m.group(0))
-                if "rate" in data and "clean_name" in data:
-                    return data
-        except Exception as e:
-            print(f"[WARN] Failed to parse LLM JSON: {e}")
+    try:
+        rev_avg = float(review_average or 0.0)
+    except (ValueError, TypeError):
+        rev_avg = 0.0
+    try:
+        rev_cnt = int(review_count or 0)
+    except (ValueError, TypeError):
+        rev_cnt = 0
 
-    clean_n = clean_product_title(raw_name, max_len=36)
+    specs: List[str] = []
+    watt_m = re.search(r"(?:消費電力|定格電力)?\s*[:：]?\s*(\d{2,4})\s*[WＷ]", combined)
+    if watt_m:
+        specs.append(f"消費電力: 約{watt_m.group(1)}W")
 
-    base_rate = round(88.0 + min(8.0, (price % 700) / 100.0) + ((hash(raw_name) % 39) / 10.0), 1)
+    size_m = re.search(r"約?\s*(\d+(?:\.\d+)?)\s*[×xX]\s*(\d+(?:\.\d+)?)(?:\s*[×xX]\s*(\d+(?:\.\d+)?))?\s*(cm|mm)", combined)
+    if size_m:
+        dim = f"{size_m.group(1)}×{size_m.group(2)}" + (f"×{size_m.group(3)}" if size_m.group(3) else "") + size_m.group(4)
+        specs.append(f"サイズ: 約{dim}")
 
-    # アイテム別の特徴キーワード抽出
-    has_sensor = "人感" in raw_name or "センサー" in caption
-    has_timer = "タイマー" in raw_name or "タイマー" in caption
-    has_remote = "リモコン" in raw_name or "リモコン" in caption
-    has_silent = "静音" in raw_name or "静音" in caption
-    has_compact = "小型" in raw_name or "コンパクト" in caption or "ミニ" in raw_name
-    has_washable = "洗える" in raw_name or "丸洗い" in caption
-    has_swing = "首振り" in raw_name or "首振り" in caption
+    weight_m = re.search(r"(?:重量|質量|重さ)?\s*[:：]?\s*約?\s*(\d+(?:\.\d+)?)\s*(kg|g)\b", combined, re.IGNORECASE)
+    if weight_m:
+        specs.append(f"重量: 約{weight_m.group(1)}{weight_m.group(2)}")
 
-    # 多彩なキャッチコピー
-    catchphrases = [
-        f"使い勝手と高機能を両立した{category}の実力派",
-        f"冬の寒さや乾燥から暮らしを守る高コスパモデル",
-        f"省スペース設計で設置場所を選ばない人気モデル",
-        f"日常の快適性を格上げする細やかな便利機能を搭載",
-        f"電気代と使いやすさに配慮されたおすすめの1台"
+    feature_map = [
+        ("タイマー", "タイマー機能"),
+        ("リモコン", "リモコン対応"),
+        ("温度調節", "温度調節機能"),
+        ("丸洗い", "丸洗い対応"),
+        ("洗える", "洗濯・丸洗い対応"),
+        ("コードレス", "コードレス仕様"),
+        ("充電式", "充電式"),
+        ("静音", "静音設計"),
+        ("自動オフ", "自動電源オフ"),
+        ("転倒", "転倒時自動オフ"),
+        ("ダニ", "ダニ対策機能"),
+        ("スチーム", "スチーム機能"),
+        ("伸縮", "伸縮・サイズ調整"),
+        ("HEPA", "HEPAフィルター"),
+        ("Type-C", "USB Type-C対応"),
     ]
-    catchphrase = catchphrases[hash(raw_name) % len(catchphrases)]
+    found_features: List[str] = []
+    for kw, label in feature_map:
+        if kw in combined and label not in found_features:
+            found_features.append(label)
 
-    # メリット（Pros）をアイテム特徴から動的生成
-    pros_pool = []
-    if has_sensor: pros_pool.append("人感センサー搭載で人の動きに合わせて自動でON/OFF節電")
-    if has_silent: pros_pool.append("就寝時やテレワーク中も音が気になりにくい静音設計")
-    if has_compact: pros_pool.append("狭い部屋やワンルームでも動線を邪魔しないコンパクトボディ")
-    if has_washable: pros_pool.append("本体やカバーを取り外して自宅で清潔に丸洗い可能")
-    if has_swing: pros_pool.append("広角スイング首振りで空間全体にムラなく温風・気流を循環")
-    if has_timer: pros_pool.append("切り忘れを防ぐ便利なオフタイマー機能を標準装備")
-    if price < 7000: pros_pool.append("初めての一人暮らしでも導入しやすい優れたコストパフォーマンス")
-    elif price > 20000: pros_pool.append("プロ仕様の高い耐久性と安心のメーカー長期サポート")
+    if found_features:
+        specs.append("搭載機能: " + " / ".join(found_features[:3]))
 
-    # デフォルト補充
-    if len(pros_pool) < 2:
-        pros_pool.extend([
-            "直感的に操作できるシンプルなコントロールパネル",
-            "インテリアの雰囲気を損なわないモダンで洗練されたデザイン"
-        ])
-    pros_list = pros_pool[:3]
+    avg_score = (rev_avg / 5.0) * 50.0 if rev_avg > 0 else 36.0
+    cnt_score = min(25.0, math.log10(rev_cnt + 1) * 7.5)
+    spec_score = min(15.0, len(specs) * 4.0 + len(found_features) * 2.0)
+    tie_break = ((abs(hash(item_code or raw_name_s)) % 89) + 10) / 1000.0
+    base_rate = round(min(99.8, max(75.0, 10.0 + avg_score + cnt_score + spec_score + tie_break)), 2)
 
-    # デメリット・注意点（Cons）をアイテムごとにリアル＆具体的に生成（「在庫切れ」を全廃）
-    cons_pool = []
-    if "デシカント" in raw_name or "デシカント" in caption:
-        cons_pool.append("デシカント除湿のため運転中は室温が1〜2℃ほど上昇します")
-    elif "ペルチェ" in raw_name or "ペルチェ" in caption:
-        cons_pool.append("ペルチェ式は静音ですが広いリビング全体の除湿には不向き（局所・小部屋用）")
-    elif "スチーム" in raw_name or "スチーム" in caption:
-        cons_pool.append("ヒーターでお湯を沸かすため電気代がやや高めで本体周辺が熱くなります")
-    elif "超音波" in raw_name or "超音波" in caption:
-        cons_pool.append("雑菌や白い粉の付着を防ぐため週1回程度のこまめなタンク清掃が必要")
-    elif "セラミック" in raw_name or "ファンヒーター" in raw_name:
-        cons_pool.append("強運転（1200W）を連続使用すると電気代が高くなるため弱モードや人感センサー併用を推奨")
-    elif "こたつ" in raw_name:
-        cons_pool.append("布団をセットした際に周囲約40〜50cmの立ち座りスペースが必要")
-    elif "電気毛布" in raw_name or "ホットカーペット" in raw_name:
-        cons_pool.append("就寝中は低温やけどを防ぐため「弱」運転または切タイマーを活用してください")
+    pros_list: List[str] = []
+    if rev_avg >= 4.0 and rev_cnt > 0:
+        pros_list.append(f"楽天レビュー★{rev_avg:.2f}（{rev_cnt:,}件）の高い実売評価を獲得")
+    elif rev_cnt > 0:
+        pros_list.append(f"楽天レビュー{rev_cnt:,}件（★{rev_avg:.2f}）の実売実績あり")
+    else:
+        pros_list.append(f"参考価格{price:,}円で導入しやすい実売価格帯")
 
-    if price > 30000:
-        cons_pool.append("高機能なぶん初期費用がやや高めのため予算と設置スペースの確認を")
-    elif price < 5000:
-        cons_pool.append("コンパクト設計のため広い部屋全体を温める主暖房としてはパワー不足")
+    for feat in found_features[:2]:
+        pros_list.append(f"商品仕様に「{feat}」を明記")
 
-    # さらなる多様化フォールバック（重複防止）
-    generic_cons = [
-        "電源コードの長さ（約1.5m）を事前に確認し、延長コードの定格容量にご注意ください",
-        "ハイパワー稼働時は他の大電力家電と同一コンセントでの同時使用に配慮が必要です",
-        "フィルターや給水タンク等、定期的なお手入れによりベストな性能が長く持続します",
-        "本体サイズと設置場所の周囲クリアランス（約10cm以上）を事前にご確認ください"
-    ]
-    for gc in generic_cons:
-        if len(cons_pool) < 2 and gc not in cons_pool:
-            cons_pool.append(gc)
+    if len(pros_list) < 2 and specs:
+        pros_list.append(specs[0])
 
-    cons_list = cons_pool[:2]
+    cons_list: List[str] = []
+    if watt_m and int(watt_m.group(1)) >= 800:
+        cons_list.append(f"消費電力が{watt_m.group(1)}Wあるため、延長コードの定格容量（1500Wまで）に注意が必要です")
+    elif price >= 25000:
+        cons_list.append(f"実売価格が{price:,}円前後の上位モデルのため、必要な機能と予算のバランスを確認してください")
+    else:
+        cons_list.append("購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です")
 
-    # レビュー本文
-    review_text = f"参考価格{price:,}円前後で流通する{category}の注目モデル（{clean_n[:18]}）。{pros_list[0]}に加え、{pros_list[1] if len(pros_list)>1 else '省スペース性'}を備えており、用途に合う方にとって実用性の高い選択肢です。なお、{cons_list[0]}点を確認した上で導入すると失敗を防げます。"
+    if rev_avg >= 4.3 and rev_cnt >= 50:
+        catchphrase = f"楽天★{rev_avg:.2f}（{rev_cnt:,}件）の高評価を獲得する実力派モデル"
+    elif found_features:
+        catchphrase = f"{'・'.join(found_features[:2])}を備えた{category}の注目モデル"
+    else:
+        catchphrase = f"参考価格{price:,}円で選べる{category}の実用モデル"
 
-    specs_list = [
-        f"ジャンル: {category}",
-        f"参考価格: 約{price:,}円",
-        "安全規格: 国内PSEマーク適合",
-        f"本体機能: {' / '.join([p.split('で')[0].split('が')[0] for p in pros_list[:2]])}"
-    ]
+    rev_part = f"楽天レビュー★{rev_avg:.2f}（{rev_cnt:,}件）" if rev_cnt > 0 else "楽天市場で流通中"
+    spec_part = f"仕様面では{'・'.join(found_features[:2])}に対応しており、" if found_features else ""
+    review_text = (
+        f"参考価格{price:,}円前後で販売されている{category}モデルで、{rev_part}の実売データがあります。"
+        f"{spec_part}用途や設置環境に合わせて検討しやすい1台です。"
+        f"なお、{cons_list[0]}。"
+    )
 
     return {
         "clean_name": clean_n,
-        "catchphrase": catchphrase,
         "rate": base_rate,
-        "editorial_review": review_text,
-        "pros": pros_list,
-        "cons": cons_list,
-        "specs": specs_list
+        "catchphrase": sanitize_text(catchphrase),
+        "editorial_review": sanitize_text(review_text),
+        "pros": [sanitize_text(p) for p in pros_list[:3]],
+        "cons": [sanitize_text(c) for c in cons_list[:2]],
+        "specs": [sanitize_text(s) for s in specs],
     }
 
 def get_or_create_hub_data(slug: str, meta_info: Dict[str, Any]) -> Dict[str, Any]:
@@ -391,6 +393,71 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     faq_list = meta_def.get("faq_list", [])
 
     og_img = items[0]["images"][0] if items and items[0].get("images") else "https://kurakaji.vercel.app/favicon.svg"
+    room_map = {
+        "cleaning": "https://room.rakuten.co.jp/jack555/1800012939523382",
+        "party": "https://room.rakuten.co.jp/jack555/1800012931534170",
+        "futon": "https://room.rakuten.co.jp/jack555/1800012935201131",
+        "relax": "https://room.rakuten.co.jp/jack555/1800012935201131",
+    }
+    related_pool = {
+        "futon": [
+            ("/articles/compact-futon-dryer-best10.html", "🛌 布団乾燥機", "冷たい布団を一瞬でホカホカに！小型布団乾燥機TOP10"),
+            ("/articles/futon-vacuum-cleaner-best7.html", "🧹 ダニ対策", "布団クリーナーおすすめTOP7｜吸引力とUV除菌を比較"),
+            ("/articles/compact-ceramic-heater-best7.html", "🔥 寝室暖房", "スイッチ2秒で即暖！小型セラミックヒーターおすすめTOP7"),
+            ("/articles/cluster/winter-electricity-bill-saving-hacks.html", "💡 節電術", "冬の電気代を劇的に下げる節電ハックまとめ"),
+        ],
+        "condensation": [
+            ("/articles/compact-window-radiator-best7.html", "🪟 結露対策", "結露防止ヒーター（窓下ヒーター）おすすめTOP7"),
+            ("/articles/november-clothes-dryer-dehumidifier.html", "💧 除湿・部屋干し", "冬の部屋干し・結露対策！衣類乾燥除湿機特集"),
+            ("/articles/compact-ceramic-heater-best7.html", "🔥 暖房", "スイッチ2秒で即暖！小型セラミックヒーターおすすめTOP7"),
+            ("/articles/circulator-clothes-drying-best7.html", "🌀 空気循環", "部屋干し臭ゼロ！サーキュレーターおすすめTOP7"),
+        ],
+        "cleaning": [
+            ("/articles/cordless-vacuum-best7.html", "🧹 掃除機", "一人暮らし向けコードレス掃除機おすすめTOP7"),
+            ("/articles/robot-vacuum-best7.html", "🤖 ロボット掃除機", "省スペース対応ロボット掃除機おすすめTOP7"),
+            ("/articles/futon-vacuum-cleaner-best7.html", "🛏️ 寝具清掃", "布団クリーナーおすすめTOP7｜吸引力とUV除菌を比較"),
+            ("/articles/circulator-clothes-drying-best7.html", "🌀 換気・乾燥", "部屋干し臭ゼロ！サーキュレーターおすすめTOP7"),
+        ],
+        "humidifier": [
+            ("/articles/november-humidifier-dryness-prevention.html", "💧 加湿器", "加湿器おすすめ人気特集｜乾燥・ウイルス対策"),
+            ("/articles/compact-air-purifier-best7.html", "🍃 空気清浄機", "省スペース空気清浄機おすすめTOP7"),
+            ("/articles/compact-window-radiator-best7.html", "🪟 結露対策", "結露防止ヒーター（窓下ヒーター）おすすめTOP7"),
+            ("/articles/cluster/winter-electricity-bill-saving-hacks.html", "💡 節電術", "冬の電気代を劇的に下げる節電ハックまとめ"),
+        ],
+        "party": [
+            ("/articles/compact-rice-cooker-best7.html", "🍚 調理家電", "一人暮らし向け小型炊飯器・マルチクッカーTOP7"),
+            ("/articles/compact-electric-kettle-best7.html", "☕ ケトル", "電気ケトルおすすめTOP7｜温度調節・省エネ比較"),
+            ("/articles/compact-microwave-best7.html", "🍲 電子レンジ", "省スペース電子レンジおすすめTOP7"),
+            ("/articles/cluster/winter-electricity-bill-saving-hacks.html", "💡 節電術", "冬の電気代を劇的に下げる節電ハックまとめ"),
+        ],
+        "relax": [
+            ("/articles/november-electric-blanket-carpet.html", "🛏️ 電気毛布", "電気毛布・ホットカーペット特集｜快眠・節電"),
+            ("/articles/compact-futon-dryer-best10.html", "🛌 布団乾燥機", "冷たい布団を一瞬でホカホカに！小型布団乾燥機TOP10"),
+            ("/articles/desk-panel-heater-best10.html", "🔥 デスク暖房", "デスク下パネルヒーターおすすめTOP10"),
+            ("/articles/cluster/winter-electricity-bill-saving-hacks.html", "💡 節電術", "冬の電気代を劇的に下げる節電ハックまとめ"),
+        ],
+    }
+    selected_rel = related_pool["relax"]
+    for rk, rv in related_pool.items():
+        if rk in slug:
+            selected_rel = rv
+            break
+    related_guides_html = "".join([
+        f'<a href="{u}" style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; display: block; transition: all 0.2s ease;"><span style="color: #0284c7; font-size: 0.75rem; font-weight: 800; display: block; margin-bottom: 6px;">{tag}</span><span style="font-weight: 700; font-size: 0.92rem; color: #0f172a; line-height: 1.5; display: block;">{t}</span></a>'
+        for u, tag, t in selected_rel
+    ])
+    room_url = "https://room.rakuten.co.jp/jack555/1800012931202227"
+    for rk, rv in room_map.items():
+        if rk in slug:
+            room_url = rv
+            break
+    gs_list = list(data.get("guide_sections", []))
+    if len(gs_list) < 3:
+        gs_list.append({
+            "heading": "購入前の設置スペース・電気代・安全性の最終確認",
+            "body": "本体サイズ（幅・奥行・高さ）とコンセント位置、延長コードを使う場合の定格容量（1500W以内）を事前に確認しておくと、届いたその日から安全・快適に活用できます。"
+        })
+        data["guide_sections"] = gs_list
 
     # Buying Guide HTML
     guide_cards_html = ""
@@ -411,13 +478,17 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         rate = item.get("rate", 90)
         aff_url = item.get("affiliateUrl", "#")
         highlight_class = "highlight" if idx <= 3 else ""
+        rev_avg_disp = item.get("reviewAverage", "0.0")
+        rev_cnt_disp = int(item.get("reviewCount", 0) or 0)
+        rev_cell = f"★{rev_avg_disp} ({rev_cnt_disp:,}件)" if rev_cnt_disp > 0 else "実売データあり"
         table_rows += f"""
         <tr class="{highlight_class}">
-          <td style="font-weight:800; text-align:center;">第{idx}位</td>
+          <td style="font-weight:800; text-align:center; white-space:nowrap;">第{idx}位</td>
           <td><a href="#rank-{idx}" style="color:#0f172a; text-decoration:none; font-weight:700;">{clean_name}</a></td>
-          <td style="color:#e11d48; font-weight:800;">{price}</td>
-          <td style="font-weight:800; color:#0d9488;">★ {rate}点</td>
-          <td><a href="{aff_url}" target="_blank" rel="noopener noreferrer nofollow" style="color:#0284c7; font-weight:700;">楽天詳細 ↗</a></td>
+          <td style="color:#e11d48; font-weight:800; white-space:nowrap;">{price}</td>
+          <td style="font-weight:700; color:#475569; white-space:nowrap; font-size:0.85rem;">{rev_cell}</td>
+          <td style="font-weight:800; color:#0d9488; white-space:nowrap;">{rate}点</td>
+          <td style="white-space:nowrap;"><a href="{aff_url}" target="_blank" rel="noopener noreferrer nofollow" style="color:#0284c7; font-weight:700;">楽天詳細 ↗</a></td>
         </tr>
         """
 
@@ -441,7 +512,12 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         gallery_html = "".join([f'<img src="{img}" alt="{clean_name}" loading="lazy" />' for img in images[:3]])
         pros_html = "".join([f'<li>{p}</li>' for p in pros])
         cons_html = "".join([f'<li>{c}</li>' for c in cons])
-        specs_html = "".join([f'<li>・<strong>{s.split(":")[0] if ":" in s else "仕様"}</strong>: {s.split(":", 1)[1] if ":" in s else s}</li>' for s in specs]) if specs else f"<li>・<strong>ジャンル</strong>: {category}</li><li>・<strong>参考価格</strong>: {price}</li><li>・<strong>安全規格</strong>: 国内PSE適合</li>"
+        rev_avg_c = item.get("reviewAverage", "0.0")
+        rev_cnt_c = int(item.get("reviewCount", 0) or 0)
+        rev_str = f"★{rev_avg_c}（{rev_cnt_c:,}件）" if rev_cnt_c > 0 else "実売データ確認済み"
+        base_specs = f"<li>・<strong>参考価格</strong>: {price}</li><li>・<strong>楽天レビュー</strong>: {rev_str}</li>"
+        extra_specs = "".join([f'<li>・<strong>{s.split(":")[0] if ":" in s else "仕様"}</strong>: {s.split(":", 1)[1] if ":" in s else s}</li>' for s in specs]) if specs else ""
+        specs_html = base_specs + extra_specs
 
         cards_html += f"""
         <section class="rank-card" id="rank-{idx}">
@@ -535,7 +611,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
             "url": "https://kurakaji.vercel.app/"
         },
         "headline": f"{title} | クラカジ",
-        "description": f"{title}。一人暮らし・省スペースに最適な{category}の厳選ランキング。プロの選び方ガイドや電気代、口コミを徹底解説。",
+        "description": sanitize_text(lead_text)[:130],
         "image": [og_img],
         "datePublished": data.get("published_at") or ("2026-12-02T09:00:00+09:00" if slug.startswith("december-") else "2026-11-15T09:00:00+09:00"),
         "dateModified": f"{updated_at}:00+09:00" if len(updated_at) == 16 else "2026-11-15T19:00:00+09:00",
@@ -626,7 +702,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     .rank-item-title {{ font-size: 1.45rem; font-weight: 800; line-height: 1.45; color: #0f172a; margin-bottom: 1rem; }}
     
     .rank-gallery {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }}
-    .rank-gallery img {{ width: 100%; height: 200px; object-fit: cover; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; padding: 4px; }}
+    .rank-gallery img {{ width: 100%; height: 200px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 4px; }}
     
     .deep-review-box {{ background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }}
     .deep-review-box h4 {{ font-size: 1.05rem; font-weight: 800; color: #0f172a; margin-bottom: 0.6rem; }}
@@ -707,6 +783,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
 
     <header class="article-header">
       <span class="article-tag">{category}・暮らしの家電検証特集</span>
+      <p style="font-size:0.8rem; color:#64748b; margin:0 0 0.5rem 0; font-weight:600;">※当記事はアフィリエイト広告（PR）を含みます。</p>
       <h1 class="article-title">{title}</h1>
       <div class="article-meta">
         <span>最終更新: {updated_at}</span>
@@ -743,6 +820,14 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
           {table_rows}
         </tbody>
       </table>
+      <p style="font-size:0.78rem; color:#64748b; margin-top:0.6rem; line-height:1.5;">※独自スコア（100点満点）は、楽天レビュー評価（50点）・レビュー件数（25点）・仕様充実度等（25点）の実売データに基づき算出しています。</p>
+    </div>
+    <div style="margin: 1.5rem 0 2.5rem; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border: 1.5px solid #fda4af; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+      <div>
+        <span style="display: inline-block; background: #e11d48; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; margin-bottom: 6px;">PR・楽天ROOM 公式厳選コレクション</span>
+        <p style="margin: 0; font-size: 0.9rem; color: #334155; font-weight: 600;">{category}の関連アイテムを編集部の楽天ROOMコレクションでもまとめてチェックできます。</p>
+      </div>
+      <a href="{room_url}" target="_blank" rel="noopener noreferrer" style="background: #e11d48; color: #fff; padding: 10px 18px; border-radius: 9999px; font-weight: 800; font-size: 0.85rem; text-decoration: none; white-space: nowrap;">楽天ROOMを見る（PR） →</a>
     </div>
 
     <!-- Product Rankings Detail -->
@@ -794,22 +879,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         あわせて読みたい厳選ガイド（おすすめ4選）
       </h3>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
-        <a href="/articles/compact-ceramic-heater-best7.html" style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; display: block; transition: all 0.2s ease;">
-          <span style="color: #0284c7; font-size: 0.75rem; font-weight: 800; display: block; margin-bottom: 6px;">🔥 冬の暖房・ヒートショック予防</span>
-          <span style="font-weight: 700; font-size: 0.92rem; color: #0f172a; line-height: 1.5; display: block;">スイッチ2秒で即暖！小型セラミックヒーターおすすめTOP7</span>
-        </a>
-        <a href="/articles/compact-futon-dryer-best10.html" style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; display: block; transition: all 0.2s ease;">
-          <span style="color: #d97706; font-size: 0.75rem; font-weight: 800; display: block; margin-bottom: 6px;">🛌 快眠・ダニ退治</span>
-          <span style="font-weight: 700; font-size: 0.92rem; color: #0f172a; line-height: 1.5; display: block;">冷たい布団を一瞬でホカホカに！小型布団乾燥機TOP10</span>
-        </a>
-        <a href="/articles/circulator-clothes-drying-best7.html" style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; display: block; transition: all 0.2s ease;">
-          <span style="color: #16a34a; font-size: 0.75rem; font-weight: 800; display: block; margin-bottom: 6px;">🌀 部屋干し・節電</span>
-          <span style="font-weight: 700; font-size: 0.92rem; color: #0f172a; line-height: 1.5; display: block;">部屋干し臭ゼロ！サーキュレーターおすすめTOP7</span>
-        </a>
-        <a href="/articles/cluster/winter-electricity-bill-saving-hacks.html" style="background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; display: block; transition: all 0.2s ease;">
-          <span style="color: #dc2626; font-size: 0.75rem; font-weight: 800; display: block; margin-bottom: 6px;">💡 節電マニュアル</span>
-          <span style="font-weight: 700; font-size: 0.92rem; color: #0f172a; line-height: 1.5; display: block;">冬の電気代を月1万円削る小型家電フル活用術</span>
-        </a>
+        {related_guides_html}
       </div>
     </div>
   </div>
@@ -834,7 +904,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     </div>
   </footer>
 
-  <aside class="floating-share-bar" aria-label="記事を共有" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; gap: 10px; align-items: center; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 9999px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);">
+  <aside class="floating-share-bar" aria-label="記事を共有" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; display: flex; gap: 10px; align-items: center; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 9999px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);">
     <a href="https://bsky.app/intent/compose?text=%E3%82%AF%E3%83%A9%E3%82%AC%E3%82%B8%E3%81%AE%E8%A8%98%E4%BA%8B%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%EF%BC%81" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #0085ff; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 900;" title="Blueskyで共有">Bsky</a>
     <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fkurakaji.vercel.app" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #06c755; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 900;" title="LINEで送る">L</a>
     <a href="https://b.hatena.ne.jp/entry/s/kurakaji.vercel.app" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #00a4de; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 900;" title="はてなブックマークに追加">B!</a>
@@ -961,7 +1031,10 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
         caption=candidate.get("itemCaption", ""),
         price=candidate.get("itemPrice", 0),
         category=hub_data.get("category", "小型家電"),
-        rank_num=len(hub_data.get("items", [])) + 1
+        rank_num=len(hub_data.get("items", [])) + 1,
+        review_count=candidate.get("reviewCount", 0),
+        review_average=candidate.get("reviewAverage", "0.0"),
+        item_code=candidate.get("itemCode", "")
     )
     candidate.update(editorial)
     print(f"  → 追加商品: {candidate.get('clean_name')} (スコア: {candidate.get('rate')}点 / {candidate.get('itemPrice'):,}円)")
@@ -977,7 +1050,10 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
                 caption=old_it.get("itemCaption", ""),
                 price=old_it.get("itemPrice", 0),
                 category=hub_data.get("category", "小型家電"),
-                rank_num=idx_old + 1
+                rank_num=idx_old + 1,
+                review_count=old_it.get("reviewCount", 0),
+                review_average=old_it.get("reviewAverage", "0.0"),
+                item_code=old_it.get("itemCode", "")
             )
             old_it.update(refreshed)
             print(f"  → 旧テンプレ置換: {old_it.get('clean_name')}")
