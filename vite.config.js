@@ -50,6 +50,8 @@ export default defineConfig({
         articles_december_winter_party_cooking: resolve(__dirname, 'articles/december-winter-party-cooking.html'),
         articles_december_year_end_cleaning_cleaners: resolve(__dirname, 'articles/december-year-end-cleaning-cleaners.html'),
         articles_december_year_end_relax_gift_appliances: resolve(__dirname, 'articles/december-year-end-relax-gift-appliances.html'),
+        articles_december_winter_futon_dryer_cleaner: resolve(__dirname, 'articles/december-winter-futon-dryer-cleaner.html'),
+        articles_december_window_condensation_heater: resolve(__dirname, 'articles/december-window-condensation-heater.html'),
         articles_desk_panel_heater_best10: resolve(__dirname, 'articles/desk-panel-heater-best10.html'),
         articles_electric_lint_remover_best7: resolve(__dirname, 'articles/electric-lint-remover-best7.html'),
         articles_futon_vacuum_cleaner_best7: resolve(__dirname, 'articles/futon-vacuum-cleaner-best7.html'),

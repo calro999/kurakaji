@@ -157,6 +157,35 @@ def call_gemini_or_llm(prompt: str, system_prompt: str) -> Optional[str]:
 
     return None
 
+OLD_TEMPLATE_PHRASES = [
+    "楽天市場の最新実売データでも高い評価を集める人気モデル",
+    "狭い部屋やワンルームでも動線を邪魔しない",
+    "冬の暮らしの満足度を確実に引き上げてくれます",
+]
+
+def is_old_template_review(review_text: str) -> bool:
+    if not review_text:
+        return True
+    return any(p in review_text for p in OLD_TEMPLATE_PHRASES)
+
+def clean_product_title(raw_name: str, max_len: int = 36) -> str:
+    clean_n = raw_name or ""
+    clean_n = re.sub(r'【[^】]*】', ' ', clean_n)
+    clean_n = re.sub(r'\[[^\]]*\]', ' ', clean_n)
+    clean_n = re.sub(r'★[^★]*★', ' ', clean_n)
+    clean_n = re.sub(r'◆[^◆]*◆', ' ', clean_n)
+    clean_n = re.sub(r'\\[^/]*／', ' ', clean_n)
+    clean_n = re.sub(r'(?:BF限定|ブラックフライデー|スーパーSALE|お買い物マラソン|ポイント\d+倍|P\d+倍|期間限定|\d+日\d+:\d+迄|クーポン[^\s]*|送料無料|即納|あす楽|楽天\d+位|連続受賞|レビュー特典|公式|正規品|最新型|2025|2026)', ' ', clean_n)
+    clean_n = re.sub(r'[!！?？★◆●▲▼◎※＼／/|｜]', ' ', clean_n)
+    clean_n = ' '.join(clean_n.split())
+    if len(clean_n) > max_len:
+        cut = clean_n[:max_len]
+        last_space = cut.rfind(' ')
+        if last_space > 12:
+            clean_n = cut[:last_space]
+        # スペース境界がない場合は単語の途中で切らずにそのまま返す
+    return clean_n
+
 def generate_product_editorial(raw_name: str, caption: str, price: int, category: str, rank_num: int) -> Dict[str, Any]:
     """Geminiでrate、キャッチコピー、魅力紹介文、きれいな商品名を生成。API未設定時は高品質ヒューリスティック生成"""
     system_prompt = "あなたは小型家電・暮らしの雑貨専門メディア「クラカジ」のシニアエディターです。読者の購買意欲をそそる洗練された実機レビュー・評価・短縮商品名をJSONで作成してください。機械的な表現は一切避け、生活に根ざした具体的な利便性を語ってください。"
@@ -199,22 +228,7 @@ def generate_product_editorial(raw_name: str, caption: str, price: int, category
         except Exception as e:
             print(f"[WARN] Failed to parse LLM JSON: {e}")
 
-    # 高品質・多角的な製品別エディトリアル生成（商品名・価格・説明文から抽出）
-    clean_n = raw_name
-    clean_n = re.sub(r'【[^】]*】', ' ', clean_n)
-    clean_n = re.sub(r'\[[^\]]*\]', ' ', clean_n)
-    clean_n = re.sub(r'★[^★]*★', ' ', clean_n)
-    clean_n = re.sub(r'◆[^◆]*◆', ' ', clean_n)
-    clean_n = re.sub(r'\\[^/]*／', ' ', clean_n)
-    clean_n = re.sub(r'(?:BF限定|ブラックフライデー|スーパーSALE|お買い物マラソン|ポイント\d+倍|P\d+倍|期間限定|\d+日\d+:\d+迄|クーポン[^\s]*|送料無料|即納|あす楽|楽天\d+位|連続受賞|レビュー特典|公式|正規品|最新型|2025|2026)', ' ', clean_n)
-    clean_n = re.sub(r'[!！?？★◆●▲▼◎※＼／/|｜]', ' ', clean_n)
-    clean_n = ' '.join(clean_n.split())
-    if len(clean_n) > 36:
-        cut = clean_n[:36]
-        if ' ' in cut and cut.rfind(' ') > 18:
-            clean_n = cut[:cut.rfind(' ')]
-        else:
-            clean_n = cut
+    clean_n = clean_product_title(raw_name, max_len=36)
 
     base_rate = round(88.0 + min(8.0, (price % 700) / 100.0) + ((hash(raw_name) % 39) / 10.0), 1)
 
@@ -392,7 +406,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     # ランキングテーブル行
     table_rows = ""
     for idx, item in enumerate(items[:10], start=1):
-        clean_name = item.get("clean_name", item.get("itemName", "")[:25])
+        clean_name = item.get("clean_name") or clean_product_title(item.get("itemName", ""), 36)
         price = f"{item.get('itemPrice', 0):,}円"
         rate = item.get("rate", 90)
         aff_url = item.get("affiliateUrl", "#")
@@ -410,7 +424,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     # ランキング詳細カード
     cards_html = ""
     for idx, item in enumerate(items, start=1):
-        clean_name = item.get("clean_name", item.get("itemName", "")[:30])
+        clean_name = item.get("clean_name") or clean_product_title(item.get("itemName", ""), 36)
         catchphrase = item.get("catchphrase", "")
         rate = item.get("rate", 90)
         price = f"{item.get('itemPrice', 0):,}円"
@@ -523,7 +537,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         "headline": f"{title} | クラカジ",
         "description": f"{title}。一人暮らし・省スペースに最適な{category}の厳選ランキング。プロの選び方ガイドや電気代、口コミを徹底解説。",
         "image": [og_img],
-        "datePublished": "2026-11-15T09:00:00+09:00",
+        "datePublished": data.get("published_at") or ("2026-12-02T09:00:00+09:00" if slug.startswith("december-") else "2026-11-15T09:00:00+09:00"),
         "dateModified": f"{updated_at}:00+09:00" if len(updated_at) == 16 else "2026-11-15T19:00:00+09:00",
         "mainEntityOfPage": f"https://kurakaji.vercel.app/articles/{slug}.html",
         "author": {
@@ -954,6 +968,21 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
 
     hub_items = [i for i in hub_data.get("items", []) if i.get("itemCode") != candidate.get("itemCode")]
     hub_items.append(candidate)
+
+    # 旧テンプレ文が残っている既存アイテムがあれば、1件ずつ新形式へ置き換える（11月分などの段階的移行用）
+    for idx_old, old_it in enumerate(hub_items):
+        if is_old_template_review(old_it.get("editorial_review", "")):
+            refreshed = generate_product_editorial(
+                raw_name=old_it.get("itemName", ""),
+                caption=old_it.get("itemCaption", ""),
+                price=old_it.get("itemPrice", 0),
+                category=hub_data.get("category", "小型家電"),
+                rank_num=idx_old + 1
+            )
+            old_it.update(refreshed)
+            print(f"  → 旧テンプレ置換: {old_it.get('clean_name')}")
+            break
+
     hub_data["items"] = hub_items
 
     if "posted_codes" not in hub_data:
