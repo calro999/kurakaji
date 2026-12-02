@@ -501,13 +501,11 @@ def post_to_bluesky():
         print(f"[ERROR] Bluesky login failed: {e}")
         return False
 
-    # 1. 投稿インターバル判定（短すぎる場合はエンゲージメントのみ実行して安全終了）
-    should_post_now = wait_until_ready_for_next_post(client, max_wait_seconds=600)
-    if not should_post_now:
-        print("[POST-DEFER] Interval not reached yet. Running engagement cycle while waiting for next 30m slot.")
-        run_engagement_cycle(client)
-        print("[COMPLETE] Safe engagement finished. Exiting safely.")
-        return True
+    # ポスト・リプは停止し、いいね・フォロー（エンゲージメント）のみ実行する
+    print("[POST-DISABLED] Auto-posting is disabled. Running engagement cycle (likes & follows) only.")
+    run_engagement_cycle(client)
+    print("[COMPLETE] Safe engagement finished. Exiting safely.")
+    return True
 
     # 2. 履歴取得（ローカル + リアルタイムBluesky PDS）
     local_history = load_post_history()
