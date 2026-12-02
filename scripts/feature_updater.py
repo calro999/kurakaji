@@ -101,6 +101,13 @@ def fetch_rakuten_items(keyword: str, hits: int = 15) -> List[Dict[str, Any]]:
                 price_val = it.get("itemPrice", 0)
                 combined_text = f"{raw_name} {raw_caption} {shop_name}"
 
+                # レビュー評価・件数が取得できない商品は除外（R7）
+                try:
+                    if int(it.get("reviewCount", 0) or 0) <= 0 or float(it.get("reviewAverage", 0) or 0) <= 0:
+                        continue
+                except (ValueError, TypeError):
+                    continue
+
                 # ふるさと納税・返礼品の除外
                 if any(ng in combined_text for ng in ["ふるさと納税", "返礼品", "寄附", "寄付"]):
                     continue
@@ -201,6 +208,8 @@ def clean_product_title(raw_name: str, max_len: int = 36) -> str:
         if last_space > 12:
             clean_n = cut[:last_space]
         # スペース境界がない場合は単語の途中で切らずにそのまま返す
+    clean_n = re.sub(r"[「『]\s*[」』]", " ", clean_n)
+    clean_n = " ".join(clean_n.split())
     return clean_n
 
 def sanitize_text(text: str) -> str:
@@ -247,7 +256,10 @@ def generate_product_editorial(
 
     weight_m = re.search(r"(?:重量|質量|重さ)?\s*[:：]?\s*約?\s*(\d+(?:\.\d+)?)\s*(kg|g)\b", combined, re.IGNORECASE)
     if weight_m:
-        specs.append(f"重量: 約{weight_m.group(1)}{weight_m.group(2)}")
+        w_val = float(weight_m.group(1))
+        w_unit = weight_m.group(2).lower()
+        if (w_unit == "kg" and 0.2 <= w_val <= 30.0) or (w_unit == "g" and 150.0 <= w_val <= 5000.0):
+            specs.append(f"重量: 約{weight_m.group(1)}{weight_m.group(2)}")
 
     feature_map = [
         ("タイマー", "タイマー機能"),
@@ -278,13 +290,15 @@ def generate_product_editorial(
     cnt_score = min(25.0, math.log10(rev_cnt + 1) * 7.5)
     spec_score = min(15.0, len(specs) * 4.0 + len(found_features) * 2.0)
     tie_break = ((abs(hash(item_code or raw_name_s)) % 89) + 10) / 1000.0
-    base_rate = round(min(99.8, max(75.0, 10.0 + avg_score + cnt_score + spec_score + tie_break)), 2)
+    base_rate = round(min(99.8, max(60.0, 10.0 + avg_score + cnt_score + spec_score + tie_break)), 2)
 
     pros_list: List[str] = []
-    if rev_avg >= 4.0 and rev_cnt > 0:
+    if rev_avg >= 4.5 and rev_cnt >= 100:
         pros_list.append(f"楽天レビュー★{rev_avg:.2f}（{rev_cnt:,}件）の高い実売評価を獲得")
+    elif rev_avg >= 4.0 and rev_cnt >= 10:
+        pros_list.append(f"楽天レビュー★{rev_avg:.2f}（{rev_cnt:,}件）の堅実な評価を獲得")
     elif rev_cnt > 0:
-        pros_list.append(f"楽天レビュー{rev_cnt:,}件（★{rev_avg:.2f}）の実売実績あり")
+        pros_list.append(f"楽天レビュー★{rev_avg:.2f}（{rev_cnt:,}件）の実売実績あり")
     else:
         pros_list.append(f"参考価格{price:,}円で導入しやすい実売価格帯")
 
@@ -302,12 +316,16 @@ def generate_product_editorial(
     else:
         cons_list.append("購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です")
 
-    if rev_avg >= 4.3 and rev_cnt >= 50:
-        catchphrase = f"楽天★{rev_avg:.2f}（{rev_cnt:,}件）の高評価を獲得する実力派モデル"
+    if rev_cnt >= 200 and rev_avg >= 4.4:
+        catchphrase = f"レビュー{rev_cnt:,}件超・★{rev_avg:.2f}の支持を集める定番モデル"
+    elif rev_avg >= 4.5 and rev_cnt >= 20:
+        catchphrase = f"満足度★{rev_avg:.2f}の高評価を記録した注目モデル"
+    elif watt_m:
+        catchphrase = f"消費電力約{watt_m.group(1)}W・{found_features[0] if found_features else category}対応モデル"
     elif found_features:
-        catchphrase = f"{'・'.join(found_features[:2])}を備えた{category}の注目モデル"
+        catchphrase = f"{'・'.join(found_features[:2])}を備えた{price:,}円台の実用機"
     else:
-        catchphrase = f"参考価格{price:,}円で選べる{category}の実用モデル"
+        catchphrase = f"参考価格{price:,}円で導入できる{category}モデル"
 
     rev_part = f"楽天レビュー★{rev_avg:.2f}（{rev_cnt:,}件）" if rev_cnt > 0 else "楽天市場で流通中"
     spec_part = f"仕様面では{'・'.join(found_features[:2])}に対応しており、" if found_features else ""
@@ -396,8 +414,8 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     room_map = {
         "cleaning": "https://room.rakuten.co.jp/jack555/1800012939523382",
         "party": "https://room.rakuten.co.jp/jack555/1800012931534170",
-        "futon": "https://room.rakuten.co.jp/jack555/1800012935201131",
-        "relax": "https://room.rakuten.co.jp/jack555/1800012935201131",
+        "futon": "https://room.rakuten.co.jp/jack555/1800012931202227",
+        "relax": "https://room.rakuten.co.jp/jack555/1800012931202227",
     }
     related_pool = {
         "futon": [
@@ -809,11 +827,12 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
       <table class="styled-table">
         <thead>
           <tr>
-            <th>順位</th>
+            <th style="white-space:nowrap;">順位</th>
             <th>モデル名</th>
-            <th>参考価格</th>
-            <th>総合スコア</th>
-            <th>詳細</th>
+            <th style="white-space:nowrap;">参考価格</th>
+            <th style="white-space:nowrap;">楽天評価</th>
+            <th style="white-space:nowrap;">独自スコア</th>
+            <th style="white-space:nowrap;">詳細</th>
           </tr>
         </thead>
         <tbody>
@@ -904,7 +923,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     </div>
   </footer>
 
-  <aside class="floating-share-bar" aria-label="記事を共有" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; display: flex; gap: 10px; align-items: center; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 9999px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);">
+  <aside class="floating-share-bar" aria-label="記事を共有" style="position: fixed; bottom: 14px; left: 14px; z-index: 9999; transform: scale(0.9); transform-origin: bottom left; display: flex; gap: 10px; align-items: center; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 9999px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);">
     <a href="https://bsky.app/intent/compose?text=%E3%82%AF%E3%83%A9%E3%82%AC%E3%82%B8%E3%81%AE%E8%A8%98%E4%BA%8B%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%EF%BC%81" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #0085ff; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 900;" title="Blueskyで共有">Bsky</a>
     <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fkurakaji.vercel.app" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #06c755; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 900;" title="LINEで送る">L</a>
     <a href="https://b.hatena.ne.jp/entry/s/kurakaji.vercel.app" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #00a4de; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 900;" title="はてなブックマークに追加">B!</a>
@@ -960,6 +979,8 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
 
     os.makedirs(ARTICLES_DIR, exist_ok=True)
     out_path = os.path.join(ARTICLES_DIR, f"{slug}.html")
+    html_content = html_content.replace("\ufffd", "")
+    assert "\ufffd" not in html_content, f"U+FFFD detected in {slug}"
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html_content)
     print(f"[SUCCESS] 特集HTMLを生成・更新しました: {out_path} ({count}アイテム)")
