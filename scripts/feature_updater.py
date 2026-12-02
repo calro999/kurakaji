@@ -1053,8 +1053,25 @@ def is_valid_item_for_slug(item: Dict[str, Any], slug: str) -> bool:
     return True
 
 def extract_model_no(text: str) -> str:
-    m = re.search(r"\b([A-Z]{1,4}-[A-Z0-9]{2,6}(?:-[A-Z0-9]{1,3})?)\b", text or "")
+    m = re.search(r"\b([A-Z]{1,4}(?:/[A-Z])?-[A-Z0-9]{2,6}(?:-[A-Z0-9]{1,3})?)\b", text or "")
     return m.group(1) if m else ""
+
+def extract_model_digits(model_no: str) -> str:
+    m = re.search(r"(\d{3,})", model_no or "")
+    return m.group(1) if m else ""
+
+def extract_maker(text: str) -> str:
+    t = text or ""
+    makers = [
+        ("森永", "森永"), ("ウインドーラジエーター", "森永"), ("アイリスオーヤマ", "アイリスオーヤマ"), ("シャープ", "シャープ"), ("SHARP", "シャープ"),
+        ("象印", "象印"), ("パナソニック", "パナソニック"), ("ケルヒャー", "ケルヒャー"), ("KARCHER", "ケルヒャー"),
+        ("ティファール", "ティファール"), ("T-fal", "ティファール"), ("レコルト", "レコルト"), ("レイコップ", "レイコップ"),
+        ("Epeios", "Epeios"), ("NIPLUX", "NIPLUX"), ("FANshift", "FANshift"),
+    ]
+    for kw, norm in makers:
+        if kw in t:
+            return norm
+    return ""
 
 def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
     """指定したハブに楽天APIから最新商品を1件確実に取得・採点・追加（条件未達・型番重複時は追加しない）"""
@@ -1073,6 +1090,12 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
     existing_codes = set(hub_data.get("posted_codes", []) + [i.get("itemCode") for i in hub_data.get("items", [])])
     existing_models = {extract_model_no(i.get("itemName", "")) for i in hub_data.get("items", [])}
     existing_models.discard("")
+    existing_maker_digits = set()
+    for i in hub_data.get("items", []):
+        mk = extract_maker(i.get("itemName", ""))
+        dg = extract_model_digits(extract_model_no(i.get("itemName", "")))
+        if mk and dg:
+            existing_maker_digits.add((mk, dg))
 
     def is_eligible(it: Dict[str, Any], check_cache: bool) -> bool:
         code = it.get("itemCode")
@@ -1084,6 +1107,10 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
             return False
         mno = extract_model_no(it.get("itemName", ""))
         if mno and mno in existing_models:
+            return False
+        mk = extract_maker(it.get("itemName", ""))
+        dg = extract_model_digits(mno)
+        if mk and dg and (mk, dg) in existing_maker_digits:
             return False
         return True
 
