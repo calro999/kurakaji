@@ -8,7 +8,7 @@
     "超音波洗浄機 メガネ 小型"
   ],
   "created_at": "2026-12-01 09:44",
-  "updated_at": "2026-12-02 15:55",
+  "updated_at": "2026-12-02 16:36",
   "items": [
     {
       "itemCode": "mpowjapan:10000542",
@@ -134,6 +134,36 @@
       ]
     },
     {
+      "itemCode": "masayosiryouhin:10005065",
+      "itemName": "バスポリッシャー 電動お掃除ブラシ 9ヘッド お風呂掃除 ブラシ USB C充電式 長さ伸縮可能 手持ち式 浴槽磨き トイレ掃除 床 年末掃除",
+      "itemPrice": 4180,
+      "itemCaption": "二つのモードの回転速度この電動掃除ブラシは回転速度400RPMと300RPMの二つのモードを搭載します。力を入れずに泡立てやすく、パワフルな清掃力で頑固な汚れを早速に洗って、掃除の時間が短縮できます。IPX7防水仕様防水構造のため、直接水で洗うことができます。そして電動掃除ブラシの充電口部分は保護カバーが付き、掃除の時に水の侵入を防ぎます。消費電力を気にする必要はありません。約90分間までの連続稼働ができます。高度な電力表示機能により、いつでも残り電力を確認できます。30-137CMの調節可能な延長ロッド長さを自由に調節できます設計（ 1段の長さ約30cm、2段組合わせた長さ約110cm、3段組合わせた長さ約137cm ）※説明書は外国語となります。※配送または仕入状況により商品の箱に凹み、スレ等がある場合がございます。パッケージ不良による交換返品は対応出来かねますので、ご了承をお願いします。",
+      "shopName": "雅美良品 楽天市場店",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tnb9n.j9rug018.g00tnb9n.j9ruh448/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmasayosiryouhin%2F2629qjs%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmasayosiryouhin%2Fi%2F10005065%2F&rafcid=wsc_i_is_4b79f26f-f12a-4720-88b2-c3705cd31fa3",
+      "reviewCount": 1,
+      "reviewAverage": 5.0,
+      "images": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/masayosiryouhin/cabinet/11376596/2629qjs_1.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/masayosiryouhin/cabinet/10508825/10508826/10005065.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/masayosiryouhin/cabinet/11376596/2629qjs_2.jpg"
+      ],
+      "clean_name": "バスポリッシャー 電動お掃除ブラシ 9ヘッド お風呂掃除 ブラシ",
+      "rate": 70.32,
+      "catchphrase": "充電式・伸縮・サイズ調整を備えた4,180円台の実用機",
+      "editorial_review": "参考価格4,180円前後で販売されている大掃除・清掃家電モデルで、楽天レビュー★5.00（1件）の実売データがあります。仕様面では充電式・伸縮・サイズ調整に対応しており、用途や生活スタイルに合わせて検討しやすい1台です。なお、購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です。",
+      "pros": [
+        "楽天レビュー★5.00（1件）の実売実績あり",
+        "商品仕様に「充電式」を明記",
+        "商品仕様に「伸縮・サイズ調整」を明記"
+      ],
+      "cons": [
+        "購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です"
+      ],
+      "specs": [
+        "搭載機能: 充電式 / 伸縮・サイズ調整"
+      ]
+    },
+    {
       "itemCode": "smallword:10000744",
       "itemName": "10％OFF★クーポン配布中！バスポリッシャー 電動お掃除ブラシ お風呂掃除機 天井まで届く最長120cm 9種のブラシ 軽量 角度速度調整 高速回転 長時間 電動掃除 回転ブラシ 風呂 浴室 トイレ 床 窓 壁 玄関 車 プレゼント ソーシャルギフト対応",
       "itemPrice": 3880,
@@ -166,7 +196,8 @@
     "jotimei:10000125",
     "kadenrand:10024421",
     "eleking:10006048",
-    "smallword:10000744"
+    "smallword:10000744",
+    "masayosiryouhin:10005065"
   ],
   "faq_list": [
     {
