@@ -59,17 +59,11 @@ MIN_TOLERANCE_HOURS = 1.85  # ~111 min minimum spacing between posts
 
 # Active Gemini Models for Generation (Gemini 1.5 excluded)
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
-    "gemini-2.0-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
     "gemini-3.7-flash",
-    "gemini-3.6-flash",
     "gemini-3.5-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-pro",
-    "gemini-3.1-flash-lite",
-    "gemini-3-flash",
+    "gemini-2.5-flash",
     "gemini-2.5-pro"
 ]
 

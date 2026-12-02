@@ -112,7 +112,15 @@ def fetch_rakuten_items(keyword: str, hits: int = 15) -> List[Dict[str, Any]]:
 def call_gemini_or_llm(prompt: str, system_prompt: str) -> Optional[str]:
     """Gemini APIを最優先、利用可能ならOpenRouter/GitHub Modelsでフォールバック"""
     if GEMINI_API_KEY:
-        models = ["gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.0-flash"]
+        models = [
+            "gemini-4-hydrogen",
+            "gemini-3.8-flash",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-2.5-flash",
+            "gemini-2.5-pro"
+        ]
+        random.shuffle(models)
         for m in models:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={GEMINI_API_KEY}"
