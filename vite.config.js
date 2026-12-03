@@ -5,6 +5,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        articles_november_kotatsu_one_person_desk: resolve(__dirname, 'articles/november-kotatsu-one-person-desk.html'),
+        articles_december_cleaning_kitchen_grease_steam: resolve(__dirname, 'articles/december-cleaning-kitchen-grease-steam.html'),
+        articles_december_humidifier_bedroom_steam_quiet: resolve(__dirname, 'articles/december-humidifier-bedroom-steam-quiet.html'),
         about: resolve(__dirname, 'about.html'),
         articles_circulator_clothes_drying_best7: resolve(__dirname, 'articles/circulator-clothes-drying-best7.html'),
         articles_cluster_ac_keep_on_vs_off_electricity_test: resolve(__dirname, 'articles/cluster/ac-keep-on-vs-off-electricity-test.html'),
