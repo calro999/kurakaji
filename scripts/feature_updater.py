@@ -1250,6 +1250,18 @@ def register_spinoff_in_site(slug: str, title: str):
             with open(idx_path, "w", encoding="utf-8") as f:
                 f.write(itxt)
 
+    # 4. public/llms.txt & public/llms-full.txt
+    for llms_name in ["llms.txt", "llms-full.txt"]:
+        llms_path = os.path.join(root_dir, "public", llms_name)
+        if os.path.exists(llms_path):
+            with open(llms_path, "r", encoding="utf-8") as f:
+                ltxt = f.read()
+            loc_url = f"https://kurakaji.vercel.app/articles/{slug}.html"
+            if loc_url not in ltxt:
+                ltxt = ltxt.rstrip() + f"\n- [{title}]({loc_url})\n"
+                with open(llms_path, "w", encoding="utf-8") as f:
+                    f.write(ltxt)
+
 def create_spinoff_hub(root_slug: str, parent_slug: str, posted_cache: List[str], series_state: Dict[str, Any]) -> Dict[str, Any]:
     """上限到達または候補枯渇時に用途別第2弾（以降）を自動作成する"""
     themes = SPINOFF_THEMES.get(root_slug, [])
@@ -1323,7 +1335,8 @@ def create_spinoff_hub(root_slug: str, parent_slug: str, posted_cache: List[str]
                 existing_models.add(mno)
             if mk and dg:
                 existing_maker_digits.add((mk, dg))
-            break
+            if len(collected) >= 5:
+                break
 
     if len(collected) < 3:
         print(f"[SKIP] [{sp_slug}] 条件を満たす初期商品が3件未満（{len(collected)}件）のため第2弾作成をスキップします")
@@ -1337,7 +1350,12 @@ def create_spinoff_hub(root_slug: str, parent_slug: str, posted_cache: List[str]
         "keywords": next_theme["keywords"],
         "lead_text": next_theme["lead_text"],
         "guide_sections": parent_meta.get("guide_sections", []),
-        "faq_list": parent_data.get("faq_list") or parent_meta.get("faq_list", []),
+        "faq_list": (lambda fl: fl + [
+            {"q": f"{next_theme['title']}の電気代はどのくらいかかりますか？", "a": "省エネ設計のモデルを選べば、1時間あたりの電気代を数円〜十数円程度に抑えて運用できます。"},
+            {"q": "一人暮らしの狭い部屋でも設置・収納しやすいですか？", "a": "コンパクトサイズや折りたたみ・コード収納対応モデルを選ぶことで、ワンルームでも場所を取らずに活用できます。"},
+            {"q": "お手入れやメンテナンスは簡単ですか？", "a": "フィルターやカバーを取り外して水洗いできるモデルを選ぶと、清潔な状態を長く保てます。"},
+            {"q": "購入前に確認しておくべきポイントは？", "a": "設置スペースの寸法とコンセント位置、延長コードを使う場合の定格容量（1500W以内）を事前に確認しておくと安心です。"},
+        ][:max(0, 4 - len(fl))])(list(parent_data.get("faq_list") or parent_meta.get("faq_list", []))),
         "items": collected,
         "posted_codes": [i["itemCode"] for i in collected],
         "published_at": datetime.now().strftime("%Y-%m-%dT09:00:00+09:00"),
