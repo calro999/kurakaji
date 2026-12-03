@@ -414,7 +414,12 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     count = len(items)
 
     meta_def = find_meta_info(slug)
-    lead_text = meta_def.get("lead_text", "")
+    lead_text = data.get("lead_text") or meta_def.get("lead_text", "")
+    meta_desc = sanitize_text(lead_text)
+    if len(meta_desc) > 130:
+        cut_d = meta_desc[:130]
+        if "。" in cut_d:
+            meta_desc = cut_d[:cut_d.rfind("。") + 1]
     buying_guides = meta_def.get("buying_guide", [])
     faq_list = data.get("faq_list") or meta_def.get("faq_list", [])
 
@@ -645,7 +650,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
             "url": "https://kurakaji.vercel.app/"
         },
         "headline": f"{title} | クラカジ",
-        "description": sanitize_text(lead_text)[:130],
+        "description": meta_desc,
         "image": [og_img],
         "datePublished": data.get("published_at") or ("2026-12-02T09:00:00+09:00" if slug.startswith("december-") else "2026-11-15T09:00:00+09:00"),
         "dateModified": f"{updated_at}:00+09:00" if len(updated_at) == 16 else "2026-11-15T19:00:00+09:00",
@@ -1095,12 +1100,12 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
         return False
 
     existing_codes = set(hub_data.get("posted_codes", []) + [i.get("itemCode") for i in hub_data.get("items", [])])
-    existing_models = {extract_model_no(i.get("itemName", "")) for i in hub_data.get("items", [])}
+    existing_models = {extract_model_no(i.get("itemName", "") + " " + i.get("itemCaption", "")) for i in hub_data.get("items", [])}
     existing_models.discard("")
     existing_maker_digits = set()
     for i in hub_data.get("items", []):
         mk = extract_maker(i.get("itemName", ""))
-        dg = extract_model_digits(extract_model_no(i.get("itemName", "")))
+        dg = extract_model_digits(extract_model_no(i.get("itemName", "") + " " + i.get("itemCaption", "")))
         if mk and dg:
             existing_maker_digits.add((mk, dg))
 
@@ -1112,7 +1117,7 @@ def update_single_hub(slug: str, posted_cache: List[str]) -> bool:
             return False
         if not is_valid_item_for_slug(it, slug):
             return False
-        mno = extract_model_no(it.get("itemName", ""))
+        mno = extract_model_no(it.get("itemName", "") + " " + it.get("itemCaption", ""))
         if mno and mno in existing_models:
             return False
         mk = extract_maker(it.get("itemName", ""))
@@ -1292,7 +1297,7 @@ def create_spinoff_hub(root_slug: str, parent_slug: str, posted_cache: List[str]
             for it in s_data.get("items", []):
                 if it.get("itemCode"):
                     existing_codes.add(it["itemCode"])
-                mno = extract_model_no(it.get("itemName", ""))
+                mno = extract_model_no(it.get("itemName", "") + " " + it.get("itemCaption", ""))
                 if mno:
                     existing_models.add(mno)
                 mk = extract_maker(it.get("itemName", ""))
@@ -1311,7 +1316,7 @@ def create_spinoff_hub(root_slug: str, parent_slug: str, posted_cache: List[str]
                 continue
             if not is_valid_item_for_slug(it, root_slug):
                 continue
-            mno = extract_model_no(it.get("itemName", ""))
+            mno = extract_model_no(it.get("itemName", "") + " " + it.get("itemCaption", ""))
             if mno and mno in existing_models:
                 continue
             mk = extract_maker(it.get("itemName", ""))
