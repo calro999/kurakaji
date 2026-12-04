@@ -408,4 +408,22 @@
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://kurakaji.vercel.app/articles/december-air-care-pollen-virus-purifier.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kurakaji.vercel.app/articles/december-cleaning-bathroom-mold-brush.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kurakaji.vercel.app/articles/november-dehumidifier-closet-compact.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>

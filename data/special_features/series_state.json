@@ -1,20 +1,28 @@
 {
   "december-winter-humidifier-air-care": {
-    "active": "december-humidifier-bedroom-steam-quiet",
+    "active": "december-air-care-pollen-virus-purifier",
     "created": [
-      "december-humidifier-bedroom-steam-quiet"
+      "december-humidifier-bedroom-steam-quiet",
+      "december-air-care-pollen-virus-purifier"
     ]
   },
   "december-year-end-cleaning-cleaners": {
-    "active": "december-cleaning-kitchen-grease-steam",
+    "active": "december-cleaning-bathroom-mold-brush",
     "created": [
-      "december-cleaning-kitchen-grease-steam"
+      "december-cleaning-kitchen-grease-steam",
+      "december-cleaning-bathroom-mold-brush"
     ]
   },
   "november-compact-kotatsu-warmth": {
     "active": "november-kotatsu-one-person-desk",
     "created": [
       "november-kotatsu-one-person-desk"
+    ]
+  },
+  "november-clothes-dryer-dehumidifier": {
+    "active": "november-dehumidifier-closet-compact",
+    "created": [
+      "november-dehumidifier-closet-compact"
     ]
   }
 }
