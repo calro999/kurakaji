@@ -213,6 +213,36 @@
         "重量: 約1.2kg",
         "搭載機能: 静音設計"
       ]
+    },
+    {
+      "itemCode": "mikirona:10000113",
+      "itemName": "【楽天1位！SSクーポンで5,880円〜】除湿機 コンパクト 衣類乾燥 梅雨 除湿器 1700ml 大容量 強力除湿 部屋干し 半導体式 静音 小型 省エネ 消臭 軽量 寝室 カビ対策 自動停止 タイマー付き 脱衣所 ペルチェ式 パワフル 台所 6畳 湿気対策 7色ランプ 結露対策",
+      "itemPrice": 6280,
+      "itemCaption": "メーカー希望小売価格はメーカーサイトに基づいて掲載しています メーカー希望小売価格はメーカーサイトに基づいて掲載しています楽天1位獲得： ランキングトップ > 家電 > 季節・空調家電 > 除湿機 リアルタイム2025年5月18日(日)20:08更新 デイリー2025年5月20日(火)更新 (集計日：5月19日)",
+      "shopName": "Mikirona",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u8azn.j9rugce6.g00u8azn.j9ruhca7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmikirona%2Fs-csj-d5a-wh%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmikirona%2Fi%2F10000113%2F&rafcid=wsc_i_is_4b79f26f-f12a-4720-88b2-c3705cd31fa3",
+      "reviewCount": 279,
+      "reviewAverage": 4.3,
+      "images": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/mikirona/cabinet/14327317/csj-50.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/mikirona/cabinet/12001595/01.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/mikirona/cabinet/12001595/02.jpg"
+      ],
+      "clean_name": "除湿機 コンパクト 衣類乾燥 梅雨 除湿器 1700ml 大容量",
+      "rate": 79.42,
+      "catchphrase": "タイマー機能・静音設計を備えた6,280円台の実用機",
+      "editorial_review": "参考価格6,280円前後で販売されている除湿・部屋干し家電モデルで、楽天レビュー★4.30（279件）の実売データがあります。仕様面ではタイマー機能・静音設計に対応しており、用途や生活スタイルに合わせて検討しやすい1台です。なお、購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です。",
+      "pros": [
+        "楽天レビュー★4.30（279件）の堅実な評価を獲得",
+        "商品仕様に「タイマー機能」を明記",
+        "商品仕様に「静音設計」を明記"
+      ],
+      "cons": [
+        "購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です"
+      ],
+      "specs": [
+        "搭載機能: タイマー機能 / 静音設計"
+      ]
     }
   ],
   "posted_codes": [
@@ -221,10 +251,11 @@
     "gaoye:10000018",
     "forjoyhome:10000086",
     "gaoye:10000008",
-    "stargenius:10000043"
+    "stargenius:10000043",
+    "mikirona:10000113"
   ],
   "published_at": "2026-12-04T09:00:00+09:00",
-  "updated_at": "2026-12-04 10:35",
+  "updated_at": "2026-12-05 02:48",
   "spinoff_links": [
     [
       "/articles/november-clothes-dryer-dehumidifier.html",

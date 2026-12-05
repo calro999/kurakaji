@@ -5,6 +5,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        articles_november_kotatsu_foldable_round: resolve(__dirname, 'articles/november-kotatsu-foldable-round.html'),
         articles_november_dehumidifier_closet_compact: resolve(__dirname, 'articles/november-dehumidifier-closet-compact.html'),
         articles_december_cleaning_bathroom_mold_brush: resolve(__dirname, 'articles/december-cleaning-bathroom-mold-brush.html'),
         articles_december_air_care_pollen_virus_purifier: resolve(__dirname, 'articles/december-air-care-pollen-virus-purifier.html'),
