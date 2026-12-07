@@ -21,9 +21,10 @@
     ]
   },
   "november-clothes-dryer-dehumidifier": {
-    "active": "november-dehumidifier-closet-compact",
+    "active": "november-dehumidifier-winter-desiccant",
     "created": [
-      "november-dehumidifier-closet-compact"
+      "november-dehumidifier-closet-compact",
+      "november-dehumidifier-winter-desiccant"
     ]
   },
   "december-winter-party-cooking": {
