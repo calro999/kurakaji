@@ -5,6 +5,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        articles_december_party_nabe_multipot: resolve(__dirname, 'articles/december-party-nabe-multipot.html'),
         articles_november_dehumidifier_winter_desiccant: resolve(__dirname, 'articles/november-dehumidifier-winter-desiccant.html'),
         articles_december_party_hotplate_table_grill: resolve(__dirname, 'articles/december-party-hotplate-table-grill.html'),
         articles_november_kotatsu_foldable_round: resolve(__dirname, 'articles/november-kotatsu-foldable-round.html'),

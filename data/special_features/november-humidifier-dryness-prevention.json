@@ -8,7 +8,7 @@
     "気化式加湿器 静音"
   ],
   "created_at": "2026-11-15 09:17",
-  "updated_at": "2026-12-07 02:20",
+  "updated_at": "2026-12-08 07:03",
   "items": [
     {
       "itemCode": "switchbot:10000159",
@@ -228,6 +228,36 @@
       ]
     },
     {
+      "itemCode": "otokukan:10000015",
+      "itemName": "【76%OFF！SS限定】 加湿器 大容量 10L 湿度設定・6重除菌 UV除菌 麦飯石浄水 イオン発生 空気清浄機 超音波 加湿器 加湿量3段階 35畳適用 次亜塩素酸水対応 吹出し口360°回転 上から給水 おしゃれ 加湿器 アロマ オフィス 部屋 タイマー 静音 リモコン付",
+      "itemPrice": 8980,
+      "itemCaption": "メーカー希望小売価格はメーカーサイトに基づいて掲載しています",
+      "shopName": "tomoro公式ショップ",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ty7hn.j9rug51e.g00ty7hn.j9ruh399/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fotokukan%2Fb1t09jsb%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fotokukan%2Fi%2F10000015%2F&rafcid=wsc_i_is_4b79f26f-f12a-4720-88b2-c3705cd31fa3",
+      "reviewCount": 272,
+      "reviewAverage": 4.36,
+      "images": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/otokukan/cabinet/08580778/t10fzt.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/otokukan/cabinet/08580778/1x.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/otokukan/cabinet/08580778/2x.jpg"
+      ],
+      "clean_name": "加湿器 大容量 10L 湿度設定・6重除菌 UV除菌 麦飯石浄水",
+      "rate": 81.95,
+      "catchphrase": "タイマー機能・リモコン対応を備えた8,980円台の実用機",
+      "editorial_review": "参考価格8,980円前後で販売されている加湿・乾燥対策家電モデルで、楽天レビュー★4.36（272件）の実売データがあります。仕様面ではタイマー機能・リモコン対応に対応しており、用途や生活スタイルに合わせて検討しやすい1台です。なお、購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です。",
+      "pros": [
+        "楽天レビュー★4.36（272件）の堅実な評価を獲得",
+        "商品仕様に「タイマー機能」を明記",
+        "商品仕様に「リモコン対応」を明記"
+      ],
+      "cons": [
+        "購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です"
+      ],
+      "specs": [
+        "搭載機能: タイマー機能 / リモコン対応 / 静音設計"
+      ]
+    },
+    {
       "itemCode": "tamba:10005738",
       "itemName": "ミッフィー miffy 加湿器 部屋 超音波 おしゃれ 卓上 usb ギフト 大容量 オフィス 小型 デスク 静音 お手入れ簡単 ピンク ブルー コンパクト 小さめ ミニ 子供部屋 寝室 ギフト 照明 ナイトライト 卓上加湿器 うるおい レビュープレゼント",
       "itemPrice": 2980,
@@ -297,7 +327,8 @@
     "switchbot:10000159",
     "kouseisyouten:10001776",
     "daiwasangyou:10000124",
-    "moromoro:10008230"
+    "moromoro:10008230",
+    "otokukan:10000015"
   ],
   "lead_text": "オフィスデスクやベッドサイドをピンポイントで潤す卓上加湿器・省エネハイブリッド加湿器の厳選特集です。空気清浄機一体型ではなく、省スペースで手軽に使えるコンパクト＆低消費電力モデルを実売データから厳選しました。",
   "faq_list": [

@@ -28,9 +28,10 @@
     ]
   },
   "december-winter-party-cooking": {
-    "active": "december-party-hotplate-table-grill",
+    "active": "december-party-nabe-multipot",
     "created": [
-      "december-party-hotplate-table-grill"
+      "december-party-hotplate-table-grill",
+      "december-party-nabe-multipot"
     ]
   }
 }
