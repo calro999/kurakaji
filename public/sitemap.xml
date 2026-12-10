@@ -450,4 +450,16 @@
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://kurakaji.vercel.app/articles/cluster/frying-pan-replacement-oil-free-guide.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kurakaji.vercel.app/articles/cluster/wireless-earphones-under-10000-guide.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

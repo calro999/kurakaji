@@ -518,3 +518,5 @@
 - カテゴリ: 🔥 2026年最新 暖房家電・季節特集 (ランキング検証ガイド)
 - 概要: 部屋全体を温めずに自分だけ即ポカポカ！USB給電で丸洗いできる電気着る毛布と充電式カイロ10選。モバイルバッテリー対応で暖房代を月数千円浮かせる防寒ギアを比較。
 - 検証結論: 実機サイズ・消費電力・設置スペースを徹底分析し、後悔しない製品選びを提案。
+- [フライパンの買い替え目安はいつ？素材別の寿命と油なし調理の選び方](https://kurakaji.vercel.app/articles/cluster/frying-pan-replacement-oil-free-guide.html)
+- [ワイヤレスイヤホンの選び方【1万円以下】失敗しない5つの基準と専門店の活用法](https://kurakaji.vercel.app/articles/cluster/wireless-earphones-under-10000-guide.html)

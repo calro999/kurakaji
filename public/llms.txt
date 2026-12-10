@@ -85,3 +85,5 @@
 - [一人暮らしに食洗機はいらない？後悔回避ガイド](https://kurakaji.vercel.app/articles/cluster/single-life-dishwasher-necessity.html): 狭い賃貸キッチンにタンク式小型食洗機は本当に置ける？購入者のリアルな後悔理由と、手洗いより水道代が浮く分岐水栓不要モデルの導入メリットを徹底解説検証します。
 - [トースター vs レンジ！トースト機能比較](https://kurakaji.vercel.app/articles/cluster/toaster-vs-microwave-toast.html): レンジのトースト機能は遅くて裏返しが必要？2分半で焼けるトースターとの焼き時間・サクサク感・味の違いを実食検証。狭いキッチンで本当に買うべきかを徹底判定。
 - [冬の電気代を月1万円削る小型家電節電術](https://kurakaji.vercel.app/articles/cluster/winter-electricity-bill-saving-hacks.html): エアコン単体稼働は高額請求の元！エアコン設定20℃＋一人用こたつ・パネルヒーター・サーキュレーター併用で暖かさをキープしながら月1万円節電する最強マニュアル。
+- [フライパンの買い替え目安はいつ？素材別の寿命と油なし調理の選び方](https://kurakaji.vercel.app/articles/cluster/frying-pan-replacement-oil-free-guide.html)
+- [ワイヤレスイヤホンの選び方【1万円以下】失敗しない5つの基準と専門店の活用法](https://kurakaji.vercel.app/articles/cluster/wireless-earphones-under-10000-guide.html)
