@@ -1,6 +1,131 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/articles/electric-snowblower-best7.html",
+      "destination": "/articles/compact-electric-snow-blower-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/panel-heater-electricity-cost.html",
+      "destination": "/articles/cluster/electric-blanket-vs-panel-heater.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/electric-pot-electricity-cost.html",
+      "destination": "/articles/cluster/electric-kettle-vs-pot-cost.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/oven-range-toast-guide.html",
+      "destination": "/articles/cluster/toaster-vs-microwave-toast.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/circulator-electricity-cost.html",
+      "destination": "/articles/cluster/circulator-vs-fan-electricity-cost.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/humidifier-best10.html",
+      "destination": "/articles/november-humidifier-dryness-prevention.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/electric-blanket-desk-warm.html",
+      "destination": "/articles/cluster/electric-blanket-vs-panel-heater.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/shoe-dryer-best7.html",
+      "destination": "/articles/compact-shoe-dryer-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/oven-toaster-vs-oven-range.html",
+      "destination": "/articles/cluster/toaster-vs-microwave-toast.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/dishwasher-single-life.html",
+      "destination": "/articles/cluster/single-life-dishwasher-necessity.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/futon-dryer-dust-mite.html",
+      "destination": "/articles/cluster/futon-dryer-dani-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/air-purifier-placement.html",
+      "destination": "/articles/cluster/air-purifier-pollen-placement-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/fan-vs-circulator-electricity.html",
+      "destination": "/articles/cluster/circulator-vs-fan-electricity-cost.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/robot-vs-cordless-vacuum.html",
+      "destination": "/articles/cluster/cordless-vacuum-vs-robot-cleaner.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/electric-kettle-electricity-cost.html",
+      "destination": "/articles/cluster/electric-kettle-vs-pot-cost.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/plugged-in-electricity-cost.html",
+      "destination": "/articles/cluster/winter-electricity-bill-saving-hacks.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/breaker-trips-single-life.html",
+      "destination": "/articles/cluster/single-life-breaker-trip-prevention.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/compact-rice-cooker-best7.html",
+      "destination": "/articles/compact-rice-cooker-single-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/single-hotplate-best7.html",
+      "destination": "/articles/compact-hotplate-single-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/compact-hotplate-guide.html",
+      "destination": "/articles/compact-hotplate-single-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cluster/compact-coffee-maker-guide.html",
+      "destination": "/articles/compact-coffee-maker-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/compact-kotatsu-best7.html",
+      "destination": "/articles/single-person-kotatsu-heater-best10.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/compact-hotplate-best7.html",
+      "destination": "/articles/compact-hotplate-single-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/electric-blanket-under-best7.html",
+      "destination": "/articles/compact-electric-blanket-best7.html",
+      "permanent": true
+    }
   ]
 }
