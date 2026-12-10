@@ -29,6 +29,37 @@
   ],
   "items": [
     {
+      "itemCode": "sinsankai:10000016",
+      "itemName": "【先行セール★55％OFF】SOLEMOOD ホットプレート 3種プレート付き 鍋 焼肉 電気 大型 深型 マルチ グリルポット たこ焼き器 深鍋 煮る 焼肉プレート 一人用 焼く 蒸す コンパクト 鉄板焼き器 グリル鍋 おしゃれ かわいい 炒め物 新生活 母の日 新生活",
+      "itemPrice": 11480,
+      "itemCaption": "商品詳細 品名 クッキングポット ブランド名 SOLEMOOD 品番 WL-G301 消費電力 1200W コードの長さ 1.8m プレート素材 アルミニウム合金 本体サイズ 290*350*185mm 質量 約4.4KG PSE 当商品は、PSEマークの取得に必要な技術基準に適合しております。 届出事業者名：シン三海株式会社 PSマークの種類：PSE 関連キーワード 主婦にオススメ 電気鍋 家庭用 グリル 電気なべ おしゃれ ホットプレート 鍋 ちょこっと家電 自炊生活 うちごはん クッキング自宅 調理 電気 ちょこと家電 焼きおにぎり クッキング 卓上グリル コンパクト ギフト 家庭料理 結婚の祝い 引っ越し祝い 祝い 福袋 初売り クリスマスプレゼント クリスマス プレゼント 調理家電 なべ 高出力 solemood メーカー希望小売価格はメーカーカタログに基づいて掲載しています メーカー希望小売価格はメーカーカタログに基づいて掲載していますお客様のニーズに合わせてお選びいただけます！ 商品番号 solemood-g107 solemood-g301 付属プレート数 3つ 3つ 取り外し可能 〇 〇 温度調節 70℃から250℃まで 70℃から250℃まで ガラス蓋付き × 〇 パワー 1200w 1200w 過熱保護 〇 〇 保証期間 18ヶ月 18ヶ月 コード長さ 1.8m 1.8m 本体重量 4.8Kg 4.4KG 本体サイズ 290*350*185mm 290*350*185mm 商品ページチェック 詳細はこちら> 詳細はこちら>",
+      "shopName": "SINSANKAI",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u67xn.j9rugde6.g00u67xn.j9ruhae8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsinsankai%2Fsolemood-g301%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsinsankai%2Fi%2F10000016%2F&rafcid=wsc_i_is_4b79f26f-f12a-4720-88b2-c3705cd31fa3",
+      "reviewCount": 349,
+      "reviewAverage": 4.59,
+      "images": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sinsankai/cabinet/10636929/11591269/2612presalezt/solemood-g301.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sinsankai/cabinet/rankstamp/97211_sp.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sinsankai/cabinet/solemood-g301/xzt/zt7.jpg"
+      ],
+      "clean_name": "SOLEMOOD ホットプレート 3種プレート付き 鍋 焼肉 電気",
+      "rate": 89.06,
+      "catchphrase": "レビュー349件超・★4.59の支持を集める定番モデル",
+      "editorial_review": "参考価格11,480円前後で販売されているキッチン・パーティ調理家電モデルで、楽天レビュー★4.59（349件）の実売データがあります。仕様面では温度調節機能に対応しており、用途や生活スタイルに合わせて検討しやすい1台です。なお、消費電力が1200Wあるため、延長コードの定格容量（1500Wまで）に注意が必要です。",
+      "pros": [
+        "楽天レビュー★4.59（349件）の高い実売評価を獲得",
+        "商品仕様に「温度調節機能」を明記"
+      ],
+      "cons": [
+        "消費電力が1200Wあるため、延長コードの定格容量（1500Wまで）に注意が必要です"
+      ],
+      "specs": [
+        "消費電力: 約1200W",
+        "重量: 約4.4KG",
+        "搭載機能: 温度調節機能"
+      ]
+    },
+    {
       "itemCode": "e-kurashi:10004809",
       "itemName": "【15%OFFクーポン 12/14 23:59迄】ホットプレート 鍋 2枚 着脱式 焼肉 一人用 波型プレート 深鍋プレート 温度調節 ガラス蓋YHC-W600 電気鍋 電気グリル鍋 ひとり鍋 一人鍋 電気なべ グリルパン 焼き肉 一人暮らし 新生活 山善 YAMAZEN 【送料無料】",
       "itemPrice": 6980,
@@ -222,10 +253,11 @@
     "k-home:10077133",
     "e-kurashi:10008025",
     "e-kurashi:10000233",
-    "importshopaqua:10011468"
+    "importshopaqua:10011468",
+    "sinsankai:10000016"
   ],
   "published_at": "2026-12-08T09:00:00+09:00",
-  "updated_at": "2026-12-08 07:01",
+  "updated_at": "2026-12-10 09:14",
   "spinoff_links": [
     [
       "/articles/december-party-hotplate-table-grill.html",
