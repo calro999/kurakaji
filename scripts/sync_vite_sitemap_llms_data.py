@@ -33,7 +33,7 @@ for f in html_files:
     prio = "1.0" if f == 'index.html' else ("0.9" if f.startswith('articles/') and 'cluster/' not in f else "0.8")
     urls_xml.append(f"""  <url>
     <loc>{url}</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>{prio}</priority>
   </url>""")
@@ -45,4 +45,4 @@ sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
 """
 with open('public/sitemap.xml', 'w', encoding='utf-8') as f:
     f.write(sitemap)
-print(f"Updated public/sitemap.xml with {len(html_files)} URLs (lastmod: 2026-12-02).")
+print(f"Updated public/sitemap.xml with {len(html_files)} URLs (lastmod: 2026-12-12).")
