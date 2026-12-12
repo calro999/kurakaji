@@ -673,6 +673,29 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         "inLanguage": "ja"
     }, ensure_ascii=False)
 
+    # Sister-site (kurakaji-goods) body link: keep across regenerations
+    if any(k in slug for k in ("cleaning", "futon", "laundry", "dehumidifier")):
+        goods_path, goods_label = "/categories/laundry-cleaning/", "洗濯・掃除特集"
+    elif any(k in slug for k in ("kitchen", "nabe", "party", "cooking", "hotplate")):
+        goods_path, goods_label = "/categories/kitchen/", "キッチン特集"
+    elif "kotatsu" in slug:
+        goods_path, goods_label = "/categories/storage/", "収納特集"
+    elif any(k in slug for k in ("humidifier", "heating", "blanket", "condensation", "window")):
+        goods_path, goods_label = "/articles/winter-dry-cold/", "冬の乾燥・寒さ対策特集"
+    elif "gift" in slug or "relax" in slug:
+        goods_path, goods_label = "/articles/petit-gift/", "プチギフト特集"
+    else:
+        goods_path, goods_label = "/categories/interior/", "インテリア・置物特集"
+    goods_aside = (
+        '<aside data-kurakaji-goods="1" style="margin: 2.5rem auto; max-width: 860px; background: #fffbeb; '
+        'border: 1.5px solid #fcd34d; border-radius: 14px; padding: 1.1rem 1.3rem;">'
+        '<p style="margin: 0; font-size: 0.92rem; line-height: 1.8; color: #451a03;">'
+        '家電の周りを整える小物まで揃えると、暮らしの使い勝手が変わります。関連グッズは姉妹サイト'
+        f'<a href="https://kurakaji-goods.pages.dev{goods_path}" target="_blank" rel="noopener" '
+        f'style="color: #b45309; font-weight: 800; text-decoration: underline;">「クラカジ便利グッズ店」の{goods_label}</a>'
+        'でも紹介しています。</p></aside>'
+    )
+
     html_content = f"""<!DOCTYPE html>
 <html lang="ja" prefix="og: http://ogp.me/ns#">
 <head>
@@ -899,6 +922,8 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         </div>
       </div>
     </div>
+
+    {goods_aside}
 
     <!-- Article Footer CTA -->
     <div class="article-footer-cta" style="margin-top: 45px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; padding: 35px 25px; border-radius: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
