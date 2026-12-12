@@ -940,6 +940,7 @@ for theme_id, tdata in themes.items():
       <a href="/">ホーム</a>
       <span class="breadcrumb-separator">›</span>
       <a href="/#editorial">特集コラム</a>
+        <a href="https://kurakaji-goods.pages.dev/" target="_blank" rel="noopener">クラカジ便利グッズ店</a>
       <span class="breadcrumb-separator">›</span>
       <span>{meta['breadcrumb_name']}</span>
     </nav>
@@ -1102,6 +1103,7 @@ for theme_id, tdata in themes.items():
         <a href="/">ホーム</a>
         <a href="/#catalog">商品一覧</a>
         <a href="/#editorial">特集コラム</a>
+        <a href="https://kurakaji-goods.pages.dev/" target="_blank" rel="noopener">クラカジ便利グッズ店</a>
       </nav>
       <div class="copyright">
         &copy; 2026 クラカジ (Kurakaji) All Rights Reserved.

@@ -307,6 +307,7 @@ def render_article_page(title, desc, keywords, canonical, og_image, breadcrumb_n
         <a href="/about.html">クラカジについて・編集部紹介</a>
         <a href="/terms.html">利用規約</a>
         <a href="/privacy.html">プライバシーポリシー</a>
+        <a href="https://kurakaji-goods.pages.dev/" target="_blank" rel="noopener">クラカジ便利グッズ店</a>
       </nav>
 
       <div class="copyright">

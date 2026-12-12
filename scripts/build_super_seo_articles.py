@@ -1044,6 +1044,7 @@ for art in articles:
         <a href="/">ホーム</a>
         <a href="/#catalog">商品一覧</a>
         <a href="/#editorial">特集コラム</a>
+        <a href="https://kurakaji-goods.pages.dev/" target="_blank" rel="noopener">クラカジ便利グッズ店</a>
       </nav>
       <div class="copyright">
         &copy; 2026 クラカジ (Kurakaji) All Rights Reserved.
