@@ -16,6 +16,7 @@ MASTER_HEADER = """  <header class="site-header">
         <a href="/" class="nav-link"><span>トップへ戻る</span></a>
         <a href="/#catalog" class="nav-link"><span>カタログ一覧</span></a>
         <a href="/#editorial" class="nav-link"><span>厳選コラム</span></a>
+        <a href="https://rakukaji.base.shop" target="_blank" rel="noopener" class="nav-link"><span>ショップ</span></a>
       </nav>
     </div>
   </header>"""
@@ -34,6 +35,7 @@ MASTER_FOOTER = """  <footer class="site-footer">
         <a href="/about.html">クラカジについて・編集部紹介</a>
         <a href="/terms.html">利用規約</a>
         <a href="/privacy.html">プライバシーポリシー</a>
+        <a href="https://rakukaji.base.shop" target="_blank" rel="noopener">公式ショップ（BASE）</a>
       </nav>
 
       <div class="copyright">

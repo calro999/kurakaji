@@ -807,6 +807,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         <a href="/" style="color: #64748b; text-decoration: none;">ホーム</a>
         <a href="/#editorial" style="color: #64748b; text-decoration: none;">特集一覧</a>
         <a href="/about.html" style="color: #64748b; text-decoration: none;">編集方針</a>
+        <a href="https://rakukaji.base.shop" target="_blank" rel="noopener" style="color: #ea580c; font-weight: 800; text-decoration: none;">ショップ</a>
       </nav>
     </div>
   </header>
@@ -937,6 +938,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         <a href="/about.html">クラカジについて・編集部紹介</a>
         <a href="/terms.html">利用規約</a>
         <a href="/privacy.html">プライバシーポリシー</a>
+        <a href="https://rakukaji.base.shop" target="_blank" rel="noopener">公式ショップ（BASE）</a>
       </nav>
       <div class="copyright" style="margin-top: 1.5rem; font-size: 0.78rem; color: #64748b;">
         &copy; 2026 クラカジ (Kurakaji) All Rights Reserved.
