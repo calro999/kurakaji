@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:jsx": "python3 scripts/check-jsx.py"
   },
   "dependencies": {
     "lucide": "^0.475.0"
