@@ -981,3 +981,57 @@ button {
     line-height: 1.45 !important;
   }
 }
+
+/* === Mobile overflow guard (2026-12-12) ===
+   Long CTA buttons (e.g. Rakuten ROOM banner, white-space:nowrap inline)
+   forced the layout viewport wider than the screen on 28 article pages. */
+html, body {
+  overflow-x: clip;
+}
+.rakuten-room-banner {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.rakuten-room-banner > div {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+.rakuten-room-banner a {
+  white-space: normal !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+[data-kurakaji-shop] a,
+.article-footer-cta a,
+.rank-cta-btn {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.comparison-table-wrap,
+.table-responsive {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 400px) {
+  div[style*="minmax(280px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (max-width: 400px) {
+  .product-details {
+    min-width: 0 !important;
+  }
+  #simulator {
+    padding: 2rem 1rem !important;
+  }
+  #simulator select {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

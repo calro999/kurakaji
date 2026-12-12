@@ -34,7 +34,7 @@ winter_banner = """
         <p style="font-size: 0.9rem; color: #334155; line-height: 1.6; margin: 0;">電気代を抑えてしっかり暖かい！こたつ・電気毛布・パネルヒーターなど冬の即戦力家電を楽天ROOMでまとめてチェックできます。</p>
       </div>
       <div>
-        <a href="https://room.rakuten.co.jp/jack555/1800012931202227" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25); white-space: nowrap;">
+        <a href="https://room.rakuten.co.jp/jack555/1800012931202227" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25); white-space: normal; max-width: 100%; box-sizing: border-box; text-align: center; justify-content: center;">
           楽天ROOMで見る →
         </a>
       </div>
@@ -50,7 +50,7 @@ cleaning_banner = """
         <p style="font-size: 0.9rem; color: #334155; line-height: 1.6; margin: 0;">ハンディクリーナー・超音波洗浄機・スチーマーなど、年末の大掃除を時短で終わらせる便利アイテムを楽天ROOMでまとめてチェック。</p>
       </div>
       <div>
-        <a href="https://room.rakuten.co.jp/jack555/1800012939523382" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); white-space: nowrap;">
+        <a href="https://room.rakuten.co.jp/jack555/1800012939523382" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); white-space: normal; max-width: 100%; box-sizing: border-box; text-align: center; justify-content: center;">
           楽天ROOMで見る →
         </a>
       </div>
@@ -110,7 +110,7 @@ kitchen_banner = """
         <p style="font-size: 0.9rem; color: #334155; line-height: 1.6; margin: 0;">電気ケトル・トースター・圧力鍋・ブレンダーなど、毎日の自炊と家事を劇的にラクにする厳選アイテムを楽天ROOMでまとめてチェック。</p>
       </div>
       <div>
-        <a href="https://room.rakuten.co.jp/jack555/1800012931534170" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); white-space: nowrap;">
+        <a href="https://room.rakuten.co.jp/jack555/1800012931534170" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); white-space: normal; max-width: 100%; box-sizing: border-box; text-align: center; justify-content: center;">
           楽天ROOMで見る →
         </a>
       </div>
@@ -135,7 +135,7 @@ interesting_banner = """
         <p style="font-size: 0.9rem; color: #334155; line-height: 1.6; margin: 0;">「こんなのあったんだ！」と驚くアイデア家電・ユニーク雑貨を楽天ROOMで厳選紹介中。ぜひチェックしてみてください。</p>
       </div>
       <div>
-        <a href="https://room.rakuten.co.jp/jack555/1800012935201131" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25); white-space: nowrap;">
+        <a href="https://room.rakuten.co.jp/jack555/1800012935201131" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: #fff; padding: 12px 24px; border-radius: 9999px; font-weight: 800; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25); white-space: normal; max-width: 100%; box-sizing: border-box; text-align: center; justify-content: center;">
           楽天ROOMで見る →
         </a>
       </div>
