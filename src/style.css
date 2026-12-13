@@ -1035,3 +1035,5 @@ html, body {
     box-sizing: border-box;
   }
 }
+/* ROOM CTA overflow guard for classless banners (2026-12-13) */
+a[href*="room.rakuten.co.jp"]{white-space:normal!important;max-width:100%;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}
