@@ -35,8 +35,8 @@ jobs:
 
       - name: Run Bluesky Auto Poster & Community Engagement
         env:
-          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE || 'kurakaden.bsky.social' }}
-          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD || '4a7z-s25w-vqwm-biyh' }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/bsky_poster.py

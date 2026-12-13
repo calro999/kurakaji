@@ -50,8 +50,10 @@ ENGAGEMENT_HISTORY_FILE = os.path.join(SCRIPT_DIR, "bluesky_engagement_history.t
 USED_IMAGES_FILE = os.path.join(SCRIPT_DIR, "used_bsky_images.txt")
 
 SITE_BASE_URL = "https://kurakaji.vercel.app"
-BLUESKY_HANDLE = os.environ.get("BSKY_HANDLE", "kurakaden.bsky.social")
-BLUESKY_APP_PASSWORD = os.environ.get("BSKY_APP_PASSWORD", "4a7z-s25w-vqwm-biyh")
+BLUESKY_HANDLE = os.environ.get("BSKY_HANDLE", "")
+BLUESKY_APP_PASSWORD = os.environ.get("BSKY_APP_PASSWORD", "")
+if not (BLUESKY_HANDLE and BLUESKY_APP_PASSWORD):
+    raise SystemExit("BSKY_HANDLE/BSKY_APP_PASSWORD 環境変数が未設定です（GitHubシークレット経由で設定すること）")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 # Timing Parameters

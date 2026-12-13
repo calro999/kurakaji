@@ -11,8 +11,10 @@ Bluesky Hybrid Auto Poster & Auto Engagement for Kurakaji
 
 import os, sys, glob, re, json, datetime, time, random, urllib.request, urllib.parse
 
-BSKY_HANDLE = os.environ.get("BSKY_HANDLE", "kurakaden.bsky.social")
-BSKY_APP_PASSWORD = os.environ.get("BSKY_APP_PASSWORD", "4a7z-s25w-vqwm-biyh")
+BSKY_HANDLE = os.environ.get("BSKY_HANDLE", "")
+BSKY_APP_PASSWORD = os.environ.get("BSKY_APP_PASSWORD", "")
+if not (BSKY_HANDLE and BSKY_APP_PASSWORD):
+    raise SystemExit("BSKY_HANDLE/BSKY_APP_PASSWORD 環境変数が未設定です（GitHubシークレット経由で設定すること）")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 CACHE_FILE = os.path.join(os.path.dirname(__file__), "posted_bsky_articles.txt")

@@ -23,6 +23,14 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "special_featur
 ARTICLES_DIR = os.path.join(os.path.dirname(__file__), "..", "articles")
 CACHE_FILE = os.path.join(DATA_DIR, "posted_item_codes.json")
 
+# 第2弾ハブの自動作成ガード（2026-12-13 社長指示）。
+# 自動作成された新規記事は data-template-zero マーカー無しで定型文のまま公開され、
+# vite.config.js / index.html / sitemap.xml も直接書き換わるため、既定で無効化する。
+# 上限到達ハブは scripts/ranking_diff.py の手動反映フローで扱う。
+SPINOFF_AUTO_CREATE_ENABLED = False
+# re_render_all_hubs() がハブと誤認してはいけない管理用JSON
+NON_HUB_JSON_FILES = {"posted_item_codes.json", "series_state.json"}
+
 # 楽天API認証情報
 RAKUTEN_APP_ID = os.environ.get("RAKUTEN_APP_ID", "")
 RAKUTEN_ACCESS_KEY = os.environ.get("RAKUTEN_ACCESS_KEY", "")
@@ -30,7 +38,6 @@ RAKUTEN_AFFILIATE_ID = os.environ.get("RAKUTEN_AFFILIATE_ID", "")
 
 # Gemini / LLM APIキー
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 def get_posted_cache() -> List[str]:
@@ -134,7 +141,7 @@ def fetch_rakuten_items(keyword: str, hits: int = 15) -> List[Dict[str, Any]]:
     return items
 
 def call_gemini_or_llm(prompt: str, system_prompt: str) -> Optional[str]:
-    """Gemini APIを最優先、利用可能ならOpenRouter/GitHub Modelsでフォールバック"""
+    """Gemini APIで生成する（キーは環境変数GEMINI_API_KEYのみ）"""
     if GEMINI_API_KEY:
         models = [
             "gemini-4-hydrogen",
@@ -160,24 +167,6 @@ def call_gemini_or_llm(prompt: str, system_prompt: str) -> Optional[str]:
                         return text.strip()
             except Exception as e:
                 print(f"[DEBUG] Gemini ({m}) error: {e}")
-
-    if OPENROUTER_API_KEY:
-        try:
-            url = "https://openrouter.ai/api/v1/chat/completions"
-            headers = {"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"}
-            payload = {
-                "model": "google/gemma-2-9b-it:free",
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": prompt}
-                ]
-            }
-            req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
-            with urllib.request.urlopen(req, timeout=15) as res:
-                res_data = json.loads(res.read().decode("utf-8"))
-                return res_data["choices"][0]["message"]["content"].strip()
-        except Exception as e:
-            print(f"[DEBUG] OpenRouter error: {e}")
 
     return None
 
@@ -1062,12 +1051,17 @@ def check_and_create_monthly_hubs():
 def re_render_all_hubs():
     """既存の全特集ハブJSONを新テンプレートで再出力"""
     os.makedirs(DATA_DIR, exist_ok=True)
-    files = [f for f in os.listdir(DATA_DIR) if f.endswith(".json") and f != "posted_item_codes.json"]
+    files = [f for f in os.listdir(DATA_DIR)
+             if f.endswith(".json") and f not in NON_HUB_JSON_FILES]
     for fname in files:
         slug = fname.replace(".json", "")
         file_path = os.path.join(DATA_DIR, fname)
         with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
+        if not isinstance(data, dict) or data.get("slug") != slug \
+                or not isinstance(data.get("items"), list) or not data.get("title"):
+            print(f"[guard] skip non-hub json: {fname}")
+            continue
         render_hub_html(slug, data)
 
 def is_valid_item_for_slug(item: Dict[str, Any], slug: str) -> bool:
@@ -1246,6 +1240,9 @@ def save_series_state(state: Dict[str, Any]):
 
 def register_spinoff_in_site(slug: str, title: str):
     """第2弾以降を vite.config.js, public/sitemap.xml, index.html に自動登録"""
+    if not SPINOFF_AUTO_CREATE_ENABLED:
+        print(f"[guard] spinoff site registration disabled: {slug} ({title})")
+        return
     root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     # 1. vite.config.js
     vite_path = os.path.join(root_dir, "vite.config.js")
@@ -1306,6 +1303,10 @@ def register_spinoff_in_site(slug: str, title: str):
 
 def create_spinoff_hub(root_slug: str, parent_slug: str, posted_cache: List[str], series_state: Dict[str, Any]) -> Dict[str, Any]:
     """上限到達または候補枯渇時に用途別第2弾（以降）を自動作成する"""
+    if not SPINOFF_AUTO_CREATE_ENABLED:
+        print(f"[guard] spinoff auto-create disabled: root={root_slug} parent={parent_slug} "
+              f"(上限到達ハブは scripts/ranking_diff.py の手動反映で扱うこと)")
+        return {"status": "guarded", "root_slug": root_slug, "parent_slug": parent_slug}
     themes = SPINOFF_THEMES.get(root_slug, [])
     used = set(series_state.get(root_slug, {}).get("created", []))
     next_theme = None
@@ -1474,4 +1475,10 @@ def run_update_cycle():
     print("=== 特集自動更新サイクル完了 ===")
 
 if __name__ == "__main__":
+    _missing = [n for n, v in (("RAKUTEN_APP_ID", RAKUTEN_APP_ID),
+                ("RAKUTEN_ACCESS_KEY", RAKUTEN_ACCESS_KEY),
+                ("RAKUTEN_AFFILIATE_ID", RAKUTEN_AFFILIATE_ID),
+                ("GEMINI_API_KEY", GEMINI_API_KEY)) if not v]
+    if _missing:
+        raise SystemExit(f"環境変数が未設定です: {', '.join(_missing)}（GitHubシークレット経由で設定すること）")
     run_update_cycle()

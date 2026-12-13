@@ -1,8 +1,10 @@
 import urllib.request, urllib.parse, json, time, re, html, os
 
-app_id = os.environ.get('RAKUTEN_APP_ID', '4b79f26f-f12a-4720-88b2-c3705cd31fa3')
-access_key = os.environ.get('RAKUTEN_ACCESS_KEY', 'pk_XWavxZXgqjGudZN5TIIniTSCTQ1vQ7Q14IK1Ce0aJ7Y')
-affiliate_id = os.environ.get('RAKUTEN_AFFILIATE_ID', '54d2a438.4bc4abc2.54d2a439.aa1be583')
+app_id = os.environ.get("RAKUTEN_APP_ID", "")
+access_key = os.environ.get("RAKUTEN_ACCESS_KEY", "")
+affiliate_id = os.environ.get("RAKUTEN_AFFILIATE_ID", "")
+if not (app_id and access_key and affiliate_id):
+    raise SystemExit("RAKUTEN_* 環境変数が未設定です（GitHubシークレット経由で設定すること）")
 api_url = 'https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260401'
 
 targets = [
