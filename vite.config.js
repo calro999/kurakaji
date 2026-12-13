@@ -5,6 +5,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        articles_november_humidifier_office_usb_desk: resolve(__dirname, 'articles/november-humidifier-office-usb-desk.html'),
         articles_cluster_coffee_maker_subscription_foodable_guide: resolve(__dirname, 'articles/cluster/coffee-maker-subscription-foodable-guide.html'),
         articles_cluster_frying_pan_replacement_oil_free_guide: resolve(__dirname, 'articles/cluster/frying-pan-replacement-oil-free-guide.html'),
         articles_cluster_wireless_earphones_under_10000_guide: resolve(__dirname, 'articles/cluster/wireless-earphones-under-10000-guide.html'),

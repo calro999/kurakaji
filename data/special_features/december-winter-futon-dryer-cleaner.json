@@ -8,7 +8,7 @@
     "ふとん乾燥機 コンパクト"
   ],
   "created_at": "2026-12-02 12:17",
-  "updated_at": "2026-12-12 10:54",
+  "updated_at": "2026-12-13 08:59",
   "items": [
     {
       "itemCode": "kadenrand:10026852",
@@ -444,6 +444,36 @@
       "specs": [
         "搭載機能: 温度調節機能 / ダニ対策機能"
       ]
+    },
+    {
+      "itemCode": "raycop:10000521",
+      "itemName": "レイコップ公式 布団クリーナー NEW RJS2-100 ホワイト RJS2-100JPWH レイコップ史上最軽量 レイコップレニーUV除菌 ハウスダスト ダニ除去 ふとんクリーナー 掃除機 布団掃除機 ハンディクリーナー 布団クリーナーコードレス",
+      "itemPrice": 17820,
+      "itemCaption": "★ SPECIAL SET ★ RJS2-100 ＋ 使い捨てフィルター30枚 【 通常購入より 10％ お得！ 】 ---------------------------------------- &gt;&gt; お得なセット品はこちら &lt;&lt; ふとんクリーナー LINEUP コードレスモデル RS5-100 ￥23,560 (税込) ご購入はこちら 温風モデル PRO3-100 ￥30,590 (税込) ご購入はこちら",
+      "shopName": "レイコップ公式ストア楽天市場店",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00rhp4n.j9rug356.g00rhp4n.j9ruh973/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fraycop%2Frjs2-100jp%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fraycop%2Fi%2F10000521%2F&rafcid=wsc_i_is_4b79f26f-f12a-4720-88b2-c3705cd31fa3",
+      "reviewCount": 96,
+      "reviewAverage": 4.55,
+      "images": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/raycop/cabinet/item_page/11065257/imgrc0116098287.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/raycop/cabinet/item_page/11065257/imgrc0122692503.jpg",
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/raycop/cabinet/item_page/11065257/imgrc0116098286.jpg"
+      ],
+      "clean_name": "レイコップ 布団クリーナー NEW RJS2-100 ホワイト",
+      "rate": 78.43,
+      "catchphrase": "満足度★4.55の高評価を記録した注目モデル",
+      "editorial_review": "参考価格17,820円前後で販売されている寝具ケア・布団乾燥機モデルで、楽天レビュー★4.55（96件）の実売データがあります。仕様面ではコードレス仕様・ダニ対策機能に対応しており、用途や生活スタイルに合わせて検討しやすい1台です。なお、購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です。",
+      "pros": [
+        "楽天レビュー★4.55（96件）の堅実な評価を獲得",
+        "商品仕様に「コードレス仕様」を明記",
+        "商品仕様に「ダニ対策機能」を明記"
+      ],
+      "cons": [
+        "購入前に設置スペースの寸法と電源環境（コンセント位置・コード長）を確認しておくと安心です"
+      ],
+      "specs": [
+        "搭載機能: コードレス仕様 / ダニ対策機能"
+      ]
     }
   ],
   "posted_codes": [
@@ -461,7 +491,8 @@
     "u-denki:10026456",
     "kadenrand:10026852",
     "superdeal:10003017",
-    "sanwa-shop:10000010"
+    "sanwa-shop:10000010",
+    "raycop:10000521"
   ],
   "faq_list": [
     {

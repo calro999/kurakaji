@@ -33,5 +33,11 @@
       "december-party-hotplate-table-grill",
       "december-party-nabe-multipot"
     ]
+  },
+  "november-humidifier-dryness-prevention": {
+    "active": "november-humidifier-office-usb-desk",
+    "created": [
+      "november-humidifier-office-usb-desk"
+    ]
   }
 }
