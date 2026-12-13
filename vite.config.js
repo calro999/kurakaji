@@ -5,6 +5,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        articles_persian_gift_iran_goods_guide: resolve(__dirname, 'articles/persian-gift-iran-goods-guide.html'),
+        articles_hime_cut_wig_free_size_ring_guide: resolve(__dirname, 'articles/hime-cut-wig-free-size-ring-guide.html'),
+        articles_dinosaur_projector_watch_mini_camera_guide: resolve(__dirname, 'articles/dinosaur-projector-watch-mini-camera-guide.html'),
+        articles_tarot_cloth_75cm_cat_guide: resolve(__dirname, 'articles/tarot-cloth-75cm-cat-guide.html'),
         articles_november_humidifier_office_usb_desk: resolve(__dirname, 'articles/november-humidifier-office-usb-desk.html'),
         articles_cluster_coffee_maker_subscription_foodable_guide: resolve(__dirname, 'articles/cluster/coffee-maker-subscription-foodable-guide.html'),
         articles_cluster_frying_pan_replacement_oil_free_guide: resolve(__dirname, 'articles/cluster/frying-pan-replacement-oil-free-guide.html'),

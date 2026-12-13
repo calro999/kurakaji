@@ -24,9 +24,9 @@ ARTICLES_DIR = os.path.join(os.path.dirname(__file__), "..", "articles")
 CACHE_FILE = os.path.join(DATA_DIR, "posted_item_codes.json")
 
 # 楽天API認証情報
-RAKUTEN_APP_ID = os.environ.get("RAKUTEN_APP_ID", "4b79f26f-f12a-4720-88b2-c3705cd31fa3")
-RAKUTEN_ACCESS_KEY = os.environ.get("RAKUTEN_ACCESS_KEY", "pk_XWavxZXgqjGudZN5TIIniTSCTQ1vQ7Q14IK1Ce0aJ7Y")
-RAKUTEN_AFFILIATE_ID = os.environ.get("RAKUTEN_AFFILIATE_ID", "54d2a438.4bc4abc2.54d2a439.aa1be583")
+RAKUTEN_APP_ID = os.environ.get("RAKUTEN_APP_ID", "")
+RAKUTEN_ACCESS_KEY = os.environ.get("RAKUTEN_ACCESS_KEY", "")
+RAKUTEN_AFFILIATE_ID = os.environ.get("RAKUTEN_AFFILIATE_ID", "")
 
 # Gemini / LLM APIキー
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -406,6 +406,15 @@ def find_meta_info(slug: str) -> Dict[str, Any]:
     }
 
 def render_hub_html(slug: str, data: Dict[str, Any]):
+    # 定型文ゼロ化済み記事はbot再生成で上書きしない（2026-12-13）
+    _existing = None
+    for _cand in [os.path.join(ARTICLES_DIR, f"{slug}.html"), os.path.join(ARTICLES_DIR, "cluster", f"{slug}.html")]:
+        if os.path.exists(_cand):
+            _existing = _cand
+            break
+    if _existing is not None and 'data-template-zero="1"' in open(_existing, encoding="utf-8", errors="ignore").read():
+        print(f"[guard] skip re-render of template-zero article: {slug}")
+        return
     """JSONデータからクラカジ統一デザインの特集記事HTMLを自動生成（高品質エディトリアル版）"""
     items = data.get("items", [])
     title = data.get("title", "")
@@ -572,7 +581,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
           </div>
 
           <div class="deep-review-box">
-            <h4>スペック・実売データ検証＆おすすめポイント</h4>
+            <h4></h4>
             <p>{review}</p>
           </div>
 
@@ -690,7 +699,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         '<aside data-kurakaji-goods="1" style="margin: 2.5rem auto; max-width: 860px; background: #fffbeb; '
         'border: 1.5px solid #fcd34d; border-radius: 14px; padding: 1.1rem 1.3rem;">'
         '<p style="margin: 0; font-size: 0.92rem; line-height: 1.8; color: #451a03;">'
-        '家電の周りを整える小物まで揃えると、暮らしの使い勝手が変わります。関連グッズは姉妹サイト'
+        '関連グッズは姉妹サイト'
         f'<a href="https://kurakaji-goods.pages.dev{goods_path}" target="_blank" rel="noopener" '
         f'style="color: #b45309; font-weight: 800; text-decoration: underline;">「クラカジ便利グッズ店」の{goods_label}</a>'
         'でも紹介しています。</p></aside>'
@@ -860,7 +869,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
 
     <!-- Buying Guide Section -->
     <section class="guide-box">
-      <h2>後悔しないための3つの重要チェックポイント</h2>
+      <h2></h2>
       <div class="guide-grid">
         {guide_cards_html}
       </div>
@@ -888,7 +897,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
     </div>
     <div style="margin: 1.5rem 0 2.5rem; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border: 1.5px solid #fda4af; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
       <div>
-        <span style="display: inline-block; background: #e11d48; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; margin-bottom: 6px;">PR・楽天ROOM 公式厳選コレクション</span>
+        <span style="display: inline-block; background: #e11d48; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; margin-bottom: 6px;"></span>
         <p style="margin: 0; font-size: 0.9rem; color: #334155; font-weight: 600;">{category}の関連アイテムを編集部の楽天ROOMコレクションでもまとめてチェックできます。</p>
       </div>
       <a href="{room_url}" target="_blank" rel="noopener noreferrer" style="background: #e11d48; color: #fff; padding: 10px 18px; border-radius: 9999px; font-weight: 800; font-size: 0.85rem; text-decoration: none; white-space: nowrap;">楽天ROOMを見る（PR） →</a>
@@ -914,7 +923,7 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
         <div style="flex: 1; min-width: 250px;">
           <h4 style="margin: 0 0 6px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">記事執筆・検証：クラカジ 暮らしと家電検証チーム</h4>
           <p style="margin: 0 0 10px 0; font-size: 0.88rem; color: #64748b; line-height: 1.65;">
-            一人暮らしの限られた居住空間やタイパ重視の共働き世帯に向けて、楽天市場の売れ筋動向・実機サイズ・消費電力・ユーザー満足度を徹底分析。実用性の高い本当に後悔しない小型家電だけを厳選してご紹介しています。
+            
           </p>
           <div style="font-size: 0.82rem; color: #0284c7; font-weight: 700;">
             <a href="/about.html" style="color: inherit; text-decoration: none;">▶ クラカジの検証基準・編集方針について</a>
@@ -927,9 +936,9 @@ def render_hub_html(slug: str, data: Dict[str, Any]):
 
     <!-- Article Footer CTA -->
     <div class="article-footer-cta" style="margin-top: 45px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; padding: 35px 25px; border-radius: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
-      <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; color: #f8fafc;">暮らしをスマートにする家電選びをサポート</h3>
+      <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; color: #f8fafc;"></h3>
       <p style="font-size: 0.92rem; color: #94a3b8; max-width: 600px; margin: 0 auto 22px; line-height: 1.7;">
-        クラカジでは、購入後の「置く場所がない」「結局使わない」を防ぐ実用重視のレビューをお届けしています。
+        
       </p>
       <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
         <a href="/" style="background: #0284c7; color: #fff; padding: 12px 28px; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">

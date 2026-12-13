@@ -89,3 +89,7 @@
 - [オーブンレンジでトーストは焼ける？トースターとの違い・裏返し・焼き時間を比較](https://kurakaji.vercel.app/articles/cluster/toaster-vs-microwave-toast.html): オーブンレンジでトーストを焼くときの確認ポイント、オーブン・グリル・レンジ加熱・オーブントースターの違いを解説。裏返しの要否や焼き時間、電気代の計算例、同時調理と設置スペースの考え方も比較します。
 - [冬の電気代を月1万円削る小型家電節電術](https://kurakaji.vercel.app/articles/cluster/winter-electricity-bill-saving-hacks.html): エアコン単体稼働は高額請求の元！エアコン設定20℃＋一人用こたつ・パネルヒーター・サーキュレーター併用で暖かさをキープしながら月1万円節電する最強マニュアル。
 - [ワイヤレスイヤホンの選び方【1万円以下】失敗しない5つの基準と専門店の活用法](https://kurakaji.vercel.app/articles/cluster/wireless-earphones-under-10000-guide.html): 1万円以下のワイヤレスイヤホン選び方を徹底解説。ANC・コーデック（AAC/LDAC/aptX）・バッテリー・防水・マルチポイントの比較表と、専門店e☆イヤホンで買うメリットを紹介します。
+- [ペルシャ雑貨ギフトの選び方](https://kurakaji.vercel.app/articles/persian-gift-iran-goods-guide.html)
+- [前髪ウィッグとフリーサイズリングの失敗回避](https://kurakaji.vercel.app/articles/hime-cut-wig-free-size-ring-guide.html)
+- [恐竜プロジェクター時計と小型ビデオカメラ](https://kurakaji.vercel.app/articles/dinosaur-projector-watch-mini-camera-guide.html)
+- [タロットクロスの選び方](https://kurakaji.vercel.app/articles/tarot-cloth-75cm-cat-guide.html)
