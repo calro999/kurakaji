@@ -126,6 +126,66 @@
       "source": "/articles/electric-blanket-under-best7.html",
       "destination": "/articles/compact-electric-blanket-best7.html",
       "permanent": true
+    },
+    {
+      "source": "/articles/nonfryer-airfryer-best7",
+      "destination": "/articles/compact-air-fryer-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/nonfryer-airfryer-best7.html",
+      "destination": "/articles/compact-air-fryer-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/coffee-maker-best7",
+      "destination": "/articles/compact-coffee-maker-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/coffee-maker-best7.html",
+      "destination": "/articles/compact-coffee-maker-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/electric-blanket-best7",
+      "destination": "/articles/compact-electric-blanket-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/electric-blanket-best7.html",
+      "destination": "/articles/compact-electric-blanket-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/column-aircon-compare",
+      "destination": "/articles/cluster/ac-keep-on-vs-off-electricity-test.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/column-aircon-compare.html",
+      "destination": "/articles/cluster/ac-keep-on-vs-off-electricity-test.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/compact-air-purifier-best7.html",
+      "destination": "/articles/compact-air-purifier-humidifier-best7.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/compact-microwave-best7.html",
+      "destination": "/articles/cluster/toaster-vs-microwave-toast.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/cordless-vacuum-best7.html",
+      "destination": "/articles/cluster/cordless-vacuum-vs-robot-cleaner.html",
+      "permanent": true
+    },
+    {
+      "source": "/articles/robot-vacuum-best7.html",
+      "destination": "/articles/cluster/cordless-vacuum-vs-robot-cleaner.html",
+      "permanent": true
     }
   ]
 }
