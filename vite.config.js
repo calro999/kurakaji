@@ -86,6 +86,7 @@ export default defineConfig({
         articles_ultrasonic_cleaner_glasses_best7: resolve(__dirname, 'articles/ultrasonic-cleaner-glasses-best7.html'),
         articles_wearable_blanket_rechargeable_warmer_best10: resolve(__dirname, 'articles/wearable-blanket-rechargeable-warmer-best10.html'),
         articles_cleaning_no_time_housework_service: resolve(__dirname, 'articles/cleaning-no-time-housework-service.html'),
+        articles_room_full_of_things_trunk_room: resolve(__dirname, 'articles/room-full-of-things-trunk-room.html'),
         index: resolve(__dirname, 'index.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         terms: resolve(__dirname, 'terms.html'),
