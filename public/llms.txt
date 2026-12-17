@@ -74,7 +74,7 @@
 - [コードレス掃除機とロボット掃除機はどっち？一人暮らしの間取りで比較](https://kurakaji.vercel.app/articles/cluster/cordless-vacuum-vs-robot-cleaner.html): 一人暮らしでコードレス掃除機とロボット掃除機のどちらを選ぶか、間取り・床の障害物・充電と電気代・ゴミ捨ての手間で比較しました。1Kと1LDK以上で結論が分かれる理由も整理しています。
 - [除湿機 vs エアコン除湿！電気代と乾燥速度比較](https://kurakaji.vercel.app/articles/cluster/dehumidifier-vs-ac-dry-cost.html): 梅雨や夏の部屋干し、除湿機とエアコンのドライ運転はどっちがお得？1ヶ月の電気代シミュレーション、弱冷房除湿と再熱除湿の罠、洗濯物が最も早く乾く正解を徹底検証。
 - [電気毛布のつけっぱなし・朝まで使用は大丈夫？温度設定とタイマーの目安](https://kurakaji.vercel.app/articles/cluster/electric-blanket-all-night-danger.html): 電気毛布をつけっぱなしで朝まで使うと、暑さで目が覚めたり喉が渇いたりしやすくなります。温度設定の目安、タイマーの使い方、1晩の電気代を数字で整理しました。
-- [パネルヒーターの電気代は1時間いくら？電気毛布とどっちが安いか机で比較](https://kurakaji.vercel.app/articles/cluster/electric-blanket-vs-panel-heater.html): パネルヒーターの電気代を100Wから1,000Wまで1時間・1か月で計算。机で使う電気毛布との料金差、向いている使い方、安全面の注意点まで比較します。
+- [パネルヒーターの電気代は1時間いくら？電気毛布とどっちが安いか机で比較](https://kurakaji.vercel.app/articles/cluster/electric-blanket-vs-panel-heater.html): パネルヒーター50Wから1,200Wまでの電気代を1時間・8時間・1か月で計算し、机で使う電気毛布との料金差、実寸とコードの注意点まで比較します。
 - [電気ポットの電気代は1か月いくら？電気ケトルとの違いと保温しっぱなし比較](https://kurakaji.vercel.app/articles/cluster/electric-kettle-vs-pot-cost.html): 電気ポットの保温電気代は1日25〜30円、月750〜900円が目安。沸騰分を加えた月額と、電気ケトルを回数別に使った場合の料金、違いと節約方法を比較します。
 - [電動除雪機は本当に使える？飛ぶ雪・飛ばない雪と電源方式の現実](https://kurakaji.vercel.app/articles/cluster/electric-snow-blower-real-experience.html): 家庭用電動除雪機が使える雪質と苦手な雪質、コード式と充電式の稼働時間・電気代、除雪幅と除雪高の見方を整理しました。玄関まわりと駐車場で選ぶタイプが変わる理由も解説します。
 - [フライパンの買い替え目安はいつ？素材別の寿命と油なし調理の選び方](https://kurakaji.vercel.app/articles/cluster/frying-pan-replacement-oil-free-guide.html): フライパンの買い替え目安と寿命を素材・加工別に徹底比較。焦げ付きや変色など5つの買い替えサイン、油なし調理のメリットと長持ちさせる使い方を解説します。
@@ -94,3 +94,4 @@
 - [恐竜プロジェクター時計と小型ビデオカメラ](https://kurakaji.vercel.app/articles/dinosaur-projector-watch-mini-camera-guide.html)
 - [タロットクロスの選び方](https://kurakaji.vercel.app/articles/tarot-cloth-75cm-cat-guide.html)
 - [掃除する時間がなくて、部屋が荒れたまま週末が終わる](https://kurakaji.vercel.app/articles/cleaning-no-time-housework-service.html): 家電で楽になる部分と家事代行CaSyの2026年12月改定後料金を1回総額まで計算。
+- [部屋が物で埋まって、引っ越しの荷物が入らない](https://kurakaji.vercel.app/articles/room-full-of-things-trunk-room.html): クローゼットが満杯で引っ越しの荷物が入らないとき、片付けで済む場合と家の外に置き場所を借りる場合を分け、トランクルーム「スペースプラス」の初期費用・解約条件まで総額で整理しました。
