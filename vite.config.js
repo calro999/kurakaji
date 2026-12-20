@@ -5,6 +5,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        articles_htc_vivee_quiet_room_desk_partner: resolve(__dirname, 'articles/htc-vivee-quiet-room-desk-partner.html'),
         articles_persian_gift_iran_goods_guide: resolve(__dirname, 'articles/persian-gift-iran-goods-guide.html'),
         articles_hime_cut_wig_free_size_ring_guide: resolve(__dirname, 'articles/hime-cut-wig-free-size-ring-guide.html'),
         articles_dinosaur_projector_watch_mini_camera_guide: resolve(__dirname, 'articles/dinosaur-projector-watch-mini-camera-guide.html'),
