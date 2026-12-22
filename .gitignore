@@ -6,3 +6,13 @@ dist
 .env*.local
 
 .ranking_diff_backup/
+
+# Muse temp files
+*INSTRUCTION*.md
+TEKOIRE-*.md
+*-backup-*/
+backup-*/
+*.bak
+*.bak-*
+*.orig
+*~
