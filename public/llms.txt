@@ -78,7 +78,7 @@
 - [電気ポットのお湯、ほとんど飲まない日も保温しっぱなしでいいの？](https://kurakaji.vercel.app/articles/cluster/electric-kettle-vs-pot-cost.html): 電気ポットの保温は月750〜900円が目安で、VE型と通常型では年間消費電力量に大きな差があります。飲む回数別のケトルとの差、保温を切る時間と水量の見直し方を計算で比べます。
 - [電動除雪機は本当に使える？飛ぶ雪・飛ばない雪と電源方式の現実](https://kurakaji.vercel.app/articles/cluster/electric-snow-blower-real-experience.html): 家庭用電動除雪機が使える雪質と苦手な雪質、コード式と充電式の稼働時間・電気代、除雪幅と除雪高の見方を整理しました。玄関まわりと駐車場で選ぶタイプが変わる理由も解説します。
 - [フライパンの買い替え目安はいつ？素材別の寿命と油なし調理の選び方](https://kurakaji.vercel.app/articles/cluster/frying-pan-replacement-oil-free-guide.html): フライパンの買い替え目安と寿命を素材・加工別に徹底比較。焦げ付きや変色など5つの買い替えサイン、油なし調理のメリットと長持ちさせる使い方を解説します。
-- [布団乾燥機のダニ効果は温度と時間で決まる｜50℃運転と掃除機の順番](https://kurakaji.vercel.app/articles/cluster/futon-dryer-dani-guide.html): 布団乾燥機でダニ対策をするなら、布団内部まで温まる温度・時間、裏返しの要否、乾燥後に掃除機をかける理由が要点です。600W・800W機の電気代と、週1回運転の目安も計算しました。
+- [年末に来客用布団を出す前、ダニ対策は間に合う？布団乾燥機の時間の組み立て方](https://kurakaji.vercel.app/articles/cluster/futon-dryer-dani-guide.html): 年末年始に来客用布団や帰省先の布団を使う前に、布団乾燥機のダニ対策はどれくらい時間がかかるのか。50℃以上の熱と掃除機の順番、1組を1日で仕上げる段取り、時間が足りない日の優先順位を整理しました。
 - [加湿器の超音波式とは？白い粉・雑菌・電気代をスチーム式と比較](https://kurakaji.vercel.app/articles/cluster/humidifier-steam-vs-ultrasonic.html): 加湿器の超音波式の仕組み、電気代、白い粉や雑菌の注意点、向く人と向かない人を解説。スチーム式との違いを表で比較し、毎日水を替える使い方や買う前の確認ポイントも紹介します。
 - [こたつの電気代は1時間いくら？1か月・つけっぱなしと一人用こたつの目安](https://kurakaji.vercel.app/articles/cluster/kotatsu-electricity-cost.html): こたつの電気代を定格300Wから600Wまでの上限と、標準消費電力量を使った弱・強の実用目安で計算。1日5時間と8時間、一人用との違い、節約方法も解説します。
 - [パネルヒーターの電気代は本当に安い？セラミックヒーターと使う時間で比べる](https://kurakaji.vercel.app/articles/cluster/panel-heater-vs-ceramic.html): パネルヒーター180Wとセラミックヒーター600W・1,200Wの電気代を、脱衣所15分・デスク4時間・8時間の使い方別に31円/kWhで試算。弱モードやサーモスタットで金額が変わる前提も含め、年末年始の在宅・帰省に合う選び方を整理しました。
