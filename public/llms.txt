@@ -84,7 +84,7 @@
 - [パネルヒーターの電気代は本当に安い？セラミックヒーターと使う時間で比べる](https://kurakaji.vercel.app/articles/cluster/panel-heater-vs-ceramic.html): パネルヒーター180Wとセラミックヒーター600W・1,200Wの電気代を、脱衣所15分・デスク4時間・8時間の使い方別に31円/kWhで試算。弱モードやサーモスタットで金額が変わる前提も含め、年末年始の在宅・帰省に合う選び方を整理しました。
 - [一人暮らし家電セットは損？単品買い徹底比較](https://kurakaji.vercel.app/articles/cluster/single-life-appliance-package-vs-single.html): 新生活家電セットは本当に得？スペックの低さで後悔する理由と、必要最小限の高性能モデルを1万円台から高コスパに単品で揃える正解ルートを徹底比較検証します。
 - [一人暮らしで買って後悔した家電ワースト5](https://kurakaji.vercel.app/articles/cluster/single-life-appliances-regret-top5.html): 新生活家電セットの罠！一人暮らし経験者が「結局使わなくなった」と後悔した家電ワースト5（大型アイロン・トースター等）を暴露。狭い部屋を圧迫しない省スペース代用品を解説。
-- [一人暮らしでブレーカーが落ちる原因と家電配置](https://kurakaji.vercel.app/articles/cluster/single-life-breaker-trip-prevention.html): 電子レンジと電気ケトルを同時に使うと停電する理由とは？一人暮らし20A〜30Aのアンペア数制限を乗り切る家電のワット数計算と安全なコンセント配置術。
+- [年末年始、暖房と鍋でブレーカーが落ちたらどうする？来客の夜の同時使用の分け方](https://kurakaji.vercel.app/articles/cluster/single-life-breaker-trip-prevention.html): 12月26日時点で年末年始の来客が近い一人暮らし向けに、エアコン・こたつ・電気鍋・ドライヤーが重なる夜の合計ワット数を20A・30Aで試算し、落ちたブレーカーの種類別の戻し方と、コンセント1口1,500Wの上限まで整理しました。
 - [一人暮らしに食洗機は必要？置き場所・水道代・後悔する人の条件](https://kurakaji.vercel.app/articles/cluster/single-life-dishwasher-necessity.html): 一人暮らしの食洗機は、置き場所の寸法と洗う量で満足度が分かれます。タンク式と分岐水栓式の違い、手洗いとの水道代の差、後悔しやすい条件を具体的に比べました。
 - [オーブンレンジでトーストは焼ける？トースターとの違い・裏返し・焼き時間を比較](https://kurakaji.vercel.app/articles/cluster/toaster-vs-microwave-toast.html): オーブンレンジでトーストを焼くときの確認ポイント、オーブン・グリル・レンジ加熱・オーブントースターの違いを解説。裏返しの要否や焼き時間、電気代の計算例、同時調理と設置スペースの考え方も比較します。
 - [冬の電気代を月1万円削る小型家電節電術](https://kurakaji.vercel.app/articles/cluster/winter-electricity-bill-saving-hacks.html): エアコン単体稼働は高額請求の元！エアコン設定20℃＋一人用こたつ・パネルヒーター・サーキュレーター併用で暖かさをキープしながら月1万円節電する最強マニュアル。
