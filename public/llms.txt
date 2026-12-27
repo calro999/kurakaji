@@ -88,7 +88,7 @@
 - [フライパンの買い替え目安はいつ？素材別の寿命と油なし調理の選び方](https://kurakaji.vercel.app/articles/cluster/frying-pan-replacement-oil-free-guide.html): フライパンの買い替え目安と寿命を素材・加工別に徹底比較。焦げ付きや変色など5つの買い替えサイン、油なし調理のメリットと長持ちさせる使い方を解説します。
 - [年末に来客用布団を出す前、ダニ対策は間に合う？布団乾燥機の時間の組み立て方](https://kurakaji.vercel.app/articles/cluster/futon-dryer-dani-guide.html): 年末年始に来客用布団や帰省先の布団を使う前に、布団乾燥機のダニ対策はどれくらい時間がかかるのか。50℃以上の熱と掃除機の順番、1組を1日で仕上げる段取り、時間が足りない日の優先順位を整理しました。
 - [加湿器の超音波式とは？白い粉・雑菌・電気代をスチーム式と比較](https://kurakaji.vercel.app/articles/cluster/humidifier-steam-vs-ultrasonic.html): 加湿器の超音波式の仕組み、電気代、白い粉や雑菌の注意点、向く人と向かない人を解説。スチーム式との違いを表で比較し、毎日水を替える使い方や買う前の確認ポイントも紹介します。
-- [こたつの電気代は1時間いくら？1か月・つけっぱなしと一人用こたつの目安](https://kurakaji.vercel.app/articles/cluster/kotatsu-electricity-cost.html): こたつの電気代を定格300Wから600Wまでの上限と、標準消費電力量を使った弱・強の実用目安で計算。1日5時間と8時間、一人用との違い、節約方法も解説します。
+- [年末年始にこたつを1日中つけたら電気代はいくら？来客・寝落ち・消し忘れで分ける](https://kurakaji.vercel.app/articles/cluster/kotatsu-electricity-cost.html): 年末年始に家族が集まってこたつを朝から夜までつけると、電気代はいくらになるのか。標準消費電力量80〜170Whで12時間・24時間・7日間を試算し、来客の日、大晦日の寝落ち、帰省中の消し忘れに分けて整理しました。
 - [パネルヒーターの電気代は本当に安い？セラミックヒーターと使う時間で比べる](https://kurakaji.vercel.app/articles/cluster/panel-heater-vs-ceramic.html): パネルヒーター180Wとセラミックヒーター600W・1,200Wの電気代を、脱衣所15分・デスク4時間・8時間の使い方別に31円/kWhで試算。弱モードやサーモスタットで金額が変わる前提も含め、年末年始の在宅・帰省に合う選び方を整理しました。
 - [一人暮らし家電セットは損？単品買い徹底比較](https://kurakaji.vercel.app/articles/cluster/single-life-appliance-package-vs-single.html): 新生活家電セットは本当に得？スペックの低さで後悔する理由と、必要最小限の高性能モデルを1万円台から高コスパに単品で揃える正解ルートを徹底比較検証します。
 - [一人暮らしで買って後悔した家電ワースト5](https://kurakaji.vercel.app/articles/cluster/single-life-appliances-regret-top5.html): 新生活家電セットの罠！一人暮らし経験者が「結局使わなくなった」と後悔した家電ワースト5（大型アイロン・トースター等）を暴露。狭い部屋を圧迫しない省スペース代用品を解説。
