@@ -41,6 +41,7 @@ export default defineConfig({
         articles_compact_dehumidifier_room_drying_best7: resolve(__dirname, 'articles/compact-dehumidifier-room-drying-best7.html'),
         articles_compact_desk_cooler_fan_best7: resolve(__dirname, 'articles/compact-desk-cooler-fan-best7.html'),
         articles_compact_dishwasher_tank_branch_winter_guide: resolve(__dirname, 'articles/compact-dishwasher-tank-branch-winter-guide.html'),
+        articles_heated_vest_work_outdoor_ranking: resolve(__dirname, 'articles/heated-vest-work-outdoor-ranking.html'),
         articles_compact_electric_blanket_best7: resolve(__dirname, 'articles/compact-electric-blanket-best7.html'),
         articles_compact_electric_kettle_best7: resolve(__dirname, 'articles/compact-electric-kettle-best7.html'),
         articles_compact_electric_pressure_cooker_best7: resolve(__dirname, 'articles/compact-electric-pressure-cooker-best7.html'),
