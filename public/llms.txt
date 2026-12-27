@@ -72,7 +72,7 @@
 - [着る毛布＆カイロ！電気代1日1円暖房TOP10](https://kurakaji.vercel.app/articles/wearable-blanket-rechargeable-warmer-best10.html): 部屋全体を温めずに自分だけ即ポカポカ！USB給電で丸洗いできる電気着る毛布と充電式カイロ10選。モバイルバッテリー対応で暖房代を月数千円浮かせる防寒ギアを比較。
 
 ## 家電比較・電気代検証コラム（全23本）
-- [エアコンつけっぱなしとこまめ消し、電気代が逆転する外出時間の目安](https://kurakaji.vercel.app/articles/cluster/ac-keep-on-vs-off-electricity-test.html): エアコンはつけっぱなしが安いのか、切る方が安いのか。外気温・設定温度・部屋の断熱で損益分岐が変わる理由と、30分・1時間・半日の外出別の判断、サーキュレーター併用の電気代を整理しました。
+- [年末年始に帰省して数日家を空けるけど、エアコンは切って出ていい？](https://kurakaji.vercel.app/articles/cluster/ac-keep-on-vs-off-electricity-test.html): 帰省で3日から1週間留守にする間のエアコン暖房は、切る・低温暖房・つけっぱなしのどれがいいか。平均消費電力別の電気代（31円/kWh）、水道や給湯器の凍結が心配な家の見分け方、出発前に確認することを整理しました。
 - [ノンフライヤーvsトースター！揚げ物自炊比較](https://kurakaji.vercel.app/articles/cluster/air-fryer-vs-toaster-comparison.html): 一人暮らしにノンフライヤーは本当に必要？オーブントースターとの焼き上がり、揚げ物のサクサク感、油カット率、お手入れの手間を実機テストで白黒判定します。
 - [空気清浄機の設置場所はどこが正解？部屋別の置き場所とエアコン下の可否](https://kurakaji.vercel.app/articles/cluster/air-purifier-pollen-placement-guide.html): 空気清浄機は置き場所で吸い込む空気の量が変わります。玄関・寝室・リビング別の配置、壁からの距離、エアコンの下に置いてよい条件を、部屋の動線に沿って解説します。
 - [サーキュレーターの電気代は1時間いくら？扇風機との差と24時間つけっぱなし](https://kurakaji.vercel.app/articles/cluster/circulator-vs-fan-electricity-cost.html): サーキュレーターの電気代を5Wから50Wまで1時間・月額・24時間使用で計算。DCとACの差、扇風機との違い、温風付きモデルとの料金差も解説します。
