@@ -67,6 +67,7 @@ export default defineConfig({
         articles_desk_panel_heater_best10: resolve(__dirname, 'articles/desk-panel-heater-best10.html'),
         articles_dinosaur_projector_watch_mini_camera_guide: resolve(__dirname, 'articles/dinosaur-projector-watch-mini-camera-guide.html'),
         articles_electric_lint_remover_best7: resolve(__dirname, 'articles/electric-lint-remover-best7.html'),
+        articles_furusato_nozei_kaden_daily_ranking_2026: resolve(__dirname, 'articles/furusato-nozei-kaden-daily-ranking-2026.html'),
         articles_futon_vacuum_cleaner_best7: resolve(__dirname, 'articles/futon-vacuum-cleaner-best7.html'),
         articles_handy_garment_steamer_best7: resolve(__dirname, 'articles/handy-garment-steamer-best7.html'),
         articles_handy_vacuum_cleaner_best7: resolve(__dirname, 'articles/handy-vacuum-cleaner-best7.html'),
