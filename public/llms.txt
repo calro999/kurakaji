@@ -97,4 +97,4 @@
 - [オーブンレンジでトーストは焼ける？トースターとの違い・裏返し・焼き時間を比較](https://kurakaji.vercel.app/articles/cluster/toaster-vs-microwave-toast.html): オーブンレンジでトーストを焼くときの確認ポイント、オーブン・グリル・レンジ加熱・オーブントースターの違いを解説。裏返しの要否や焼き時間、電気代の計算例、同時調理と設置スペースの考え方も比較します。
 - [冬の電気代を月1万円削る小型家電節電術](https://kurakaji.vercel.app/articles/cluster/winter-electricity-bill-saving-hacks.html): エアコン単体稼働は高額請求の元！エアコン設定20℃＋一人用こたつ・パネルヒーター・サーキュレーター併用で暖かさをキープしながら月1万円節電する最強マニュアル。
 - [通勤電車で音楽が聞こえない、耳も痛い…1万円以下のイヤホンで後悔する理由](https://kurakaji.vercel.app/articles/cluster/wireless-earphones-under-10000-guide.html): 通勤電車で音楽が聞こえず、小さい耳では長時間つけると痛い。片道40分の通勤を基準に、1万円以下で電池・重さ・外音取り込みの合格ラインを計算し、専門店で試聴すべき条件まで整理しました。
-- [ふるさと納税の枠が余ったまま12月31日を迎えそう…家電と日用品、どっちで使い切る？](https://kurakaji.vercel.app/articles/furusato-nozei-kaden-daily-ranking-2026.html): 12月28日時点で2026年分のふるさと納税は12月31日の決済完了まであと3日。枠が残っても肉や米は置き場所が心配な人へ、毎日使う家電と無駄にならない日用品5件を寄付額と届く時期で比べます。
+- [ふるさと納税の枠が余ったまま12月31日を迎えそう…家電と日用品、どっちで使い切る？](https://kurakaji.vercel.app/articles/furusato-nozei-kaden-daily-ranking-2026.html): 2026年分のふるさと納税は12月31日までに決済完了が必要です。枠が残っても肉や米は置き場所が心配な人へ、毎日使う家電と無駄にならない日用品5件を寄付額と届く時期で比べます。
