@@ -1037,3 +1037,135 @@ html, body {
 }
 /* ROOM CTA overflow guard for classless banners (2026-12-13) */
 a[href*="room.rakuten.co.jp"]{white-space:normal!important;max-width:100%;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}
+
+/* === Mobile UI fix (2026-12-30) ===
+   Nav wrapping to 2 lines, hard-to-read tables, CTA text wrapping to
+   3 lines, and footer links stacking vertically on narrow screens.
+   Mobile only; desktop layout is untouched. */
+@media (max-width: 768px) {
+  /* Header / nav: keep on one line, scroll horizontally if needed.
+     Article headers use inline styles, hence !important. */
+  .header-inner,
+  header > div {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+  }
+  .brand-catchphrase {
+    display: none !important;
+  }
+  .brand-block {
+    flex-shrink: 0;
+  }
+  .header-nav,
+  header nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 14px !important;
+    font-size: 0.82rem !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .header-nav::-webkit-scrollbar,
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+  .header-nav .nav-link,
+  header nav a {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+  }
+  /* Undo the older rule that hid nav labels entirely on mobile. */
+  .header-nav .nav-link span {
+    display: inline !important;
+  }
+
+  /* Tables: horizontal scroll instead of squeezing, readable cell size.
+     Covers wrapped, unwrapped, and inline min-width tables. */
+  .comparison-table-wrap,
+  .table-responsive,
+  .compare-table-box {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .compare-table-box {
+    padding: 1rem !important;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    font-size: 0.82rem !important;
+  }
+  table th,
+  table td {
+    padding: 8px 9px !important;
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+    min-width: 88px;
+    max-width: 190px;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+  table th {
+    white-space: nowrap;
+    min-width: 76px;
+  }
+  table td:first-child {
+    min-width: 104px;
+    font-weight: 600;
+  }
+
+  /* CTA buttons: full width, smaller text so long labels fit in
+     at most 2 lines instead of 3. */
+  .rank-cta-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.6rem !important;
+  }
+  .rank-cta-btn,
+  .card-cta-btn,
+  .article-footer-cta a,
+  [data-kurakaji-shop] a {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 0.9rem !important;
+    line-height: 1.45 !important;
+    padding: 0.8rem 1rem !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Footer: links wrap as whole words in rows, never per-character. */
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+    width: 100%;
+  }
+  .footer-nav a {
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+  .copyright {
+    text-align: left;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
